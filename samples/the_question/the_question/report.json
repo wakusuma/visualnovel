@@ -1,0 +1,728 @@
+{
+  "metrics": {
+    "total_nodes": 12,
+    "total_edges": 12,
+    "reachable_nodes": 12,
+    "unreachable_nodes": 0,
+    "node_reachability_rate": 100.0,
+    "total_endings": 2,
+    "reached_endings": 2,
+    "unreached_endings": 0,
+    "ending_coverage_rate": 100.0,
+    "dead_ends_count": 0,
+    "broken_jumps_count": 0,
+    "cyclomatic_complexity": 2,
+    "functional_completeness": 100.0,
+    "functional_correctness": 100.0,
+    "health_grade": "A (Valid Penuh / Ideal)",
+    "health_color": "emerald"
+  },
+  "anomalies": [],
+  "ending_paths": [
+    {
+      "ending_id": "label:marry",
+      "ending_name": "marry",
+      "ending_type": "good",
+      "is_reachable": true,
+      "shortest_path_length": 7,
+      "shortest_path_nodes": [
+        "label:start",
+        "menu:menu_start_L40",
+        "choice:menu_start_L40_c1",
+        "label:rightaway",
+        "menu:menu_rightaway_L97",
+        "choice:menu_rightaway_L97_c1",
+        "label:game",
+        "label:marry"
+      ],
+      "shortest_path_labels": [
+        "start",
+        "Menu (L40)",
+        "Opsi 1",
+        "rightaway",
+        "Menu (L97)",
+        "Opsi 1",
+        "game",
+        "marry"
+      ],
+      "total_distinct_paths": 2,
+      "file": "script.rpy",
+      "line": 159
+    },
+    {
+      "ending_id": "label:later",
+      "ending_name": "later",
+      "ending_type": "normal",
+      "is_reachable": true,
+      "shortest_path_length": 3,
+      "shortest_path_nodes": [
+        "label:start",
+        "menu:menu_start_L40",
+        "choice:menu_start_L40_c2",
+        "label:later"
+      ],
+      "shortest_path_labels": [
+        "start",
+        "Menu (L40)",
+        "Opsi 2",
+        "later"
+      ],
+      "total_distinct_paths": 1,
+      "file": "script.rpy",
+      "line": 237
+    }
+  ],
+  "vis_graph": {
+    "nodes": [
+      {
+        "id": "label:start",
+        "label": "Label: start",
+        "title": "<b>start</b><br>Tipe: start<br>File: script.rpy:10<br>Reachable: Ya<br>Preview: \"It's only when I hear the sounds of shuffling feet and supplies being put aw...",
+        "color": {
+          "background": "#2563eb",
+          "border": "#1d4ed8",
+          "highlight": {
+            "background": "#3b82f6",
+            "border": "#60a5fa"
+          }
+        },
+        "borderWidth": 3,
+        "shape": "ellipse",
+        "font": {
+          "color": "#ffffff",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 10,
+        "details": {
+          "name": "start",
+          "type": "start",
+          "file": "script.rpy",
+          "line": 10,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "\"It's only when I hear the sounds of shuffling feet and supplies being put aw...",
+          "variables": [],
+          "code_snippet": "    play music \"illurock.opus\"\n    scene bg lecturehall\n    with fade\n    \"It's only when I hear the sounds of shuffling feet and supplies being put away that I realize that the lecture's over.\"\n    \"Professor Eileen's lectures are usually interesting, but today I just couldn't concentrate on it.\"\n    \"I've had a lot of other thoughts on my mind...thoughts that culminate in a question.\"\n    \"It's a question that I've been meaning to ask a certain someone.\"\n    scene bg uni\n    with fade\n    \"When we come out of the university, I spot her right away.\"\n    show sylvie green normal\n    with dissolve\n    \"I've known Sylvie since we were kids. She's got a big heart and she's always been a good friend to me.\"\n    \"But recently... I've felt that I want something more.\"\n    \"More than just talking, more than just walking home together when our classes end.\""
+        }
+      },
+      {
+        "id": "label:rightaway",
+        "label": "Label: rightaway",
+        "title": "<b>rightaway</b><br>Tipe: scene<br>File: script.rpy:53<br>Reachable: Ya<br>Preview: s \"Hi there! How was class?\"",
+        "color": {
+          "background": "#475569",
+          "border": "#334155",
+          "highlight": {
+            "background": "#3b82f6",
+            "border": "#60a5fa"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "box",
+        "font": {
+          "color": "#ffffff",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 10,
+        "details": {
+          "name": "rightaway",
+          "type": "scene",
+          "file": "script.rpy",
+          "line": 53,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "s \"Hi there! How was class?\"",
+          "variables": [],
+          "code_snippet": "    show sylvie green smile\n    s \"Hi there! How was class?\"\n    m \"Good...\"\n    \"I can't bring myself to admit that it all went in one ear and out the other.\"\n    m \"Are you going home now? Wanna walk back with me?\"\n    s \"Sure!\"\n    scene bg meadow\n    with fade\n    \"After a short while, we reach the meadows just outside the neighborhood where we both live.\"\n    \"It's a scenic view I've grown used to. Autumn is especially beautiful here.\"\n    \"When we were children, we played in these meadows a lot, so they're full of memories.\"\n    m \"Hey... Umm...\"\n    show sylvie green smile\n    with dissolve\n    \"She turns to me and smiles. She looks so welcoming that I feel my nervousness melt away.\""
+        }
+      },
+      {
+        "id": "label:game",
+        "label": "Label: game",
+        "title": "<b>game</b><br>Tipe: scene<br>File: script.rpy:108<br>Reachable: Ya<br>Preview: m \"It's a kind of videogame you can play on your computer or a console.\"",
+        "color": {
+          "background": "#475569",
+          "border": "#334155",
+          "highlight": {
+            "background": "#3b82f6",
+            "border": "#60a5fa"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "box",
+        "font": {
+          "color": "#ffffff",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 10,
+        "details": {
+          "name": "game",
+          "type": "scene",
+          "file": "script.rpy",
+          "line": 108,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "m \"It's a kind of videogame you can play on your computer or a console.\"",
+          "variables": [],
+          "code_snippet": "    m \"It's a kind of videogame you can play on your computer or a console.\"\n    m \"Visual novels tell a story with pictures and music.\"\n    m \"Sometimes, you also get to make choices that affect the outcome of the story.\"\n    s \"So it's like those choose-your-adventure books?\"\n    m \"Exactly! I've got lots of different ideas that I think would work.\"\n    m \"And I thought maybe you could help me...since I know how you like to draw.\"\n    m \"It'd be hard for me to make a visual novel alone.\"\n    show sylvie green normal\n    s \"Well, sure! I can try. I just hope I don't disappoint you.\"\n    m \"You know you could never disappoint me, Sylvie.\"\n    jump marry"
+        }
+      },
+      {
+        "id": "label:book",
+        "label": "Label: book",
+        "title": "<b>book</b><br>Tipe: scene<br>File: script.rpy:133<br>Reachable: Ya<br>Preview: m \"It's like an interactive book that you can read on a computer or a console.\"",
+        "color": {
+          "background": "#475569",
+          "border": "#334155",
+          "highlight": {
+            "background": "#3b82f6",
+            "border": "#60a5fa"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "box",
+        "font": {
+          "color": "#ffffff",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 10,
+        "details": {
+          "name": "book",
+          "type": "scene",
+          "file": "script.rpy",
+          "line": 133,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "m \"It's like an interactive book that you can read on a computer or a console.\"",
+          "variables": [
+            "book = True"
+          ],
+          "code_snippet": "    $ book = True\n    m \"It's like an interactive book that you can read on a computer or a console.\"\n    show sylvie green surprised\n    s \"Interactive?\"\n    m \"You can make choices that lead to different events and endings in the story.\"\n    s \"So where does the \\\"visual\\\" part come in?\"\n    m \"Visual novels have pictures and even music, sound effects, and sometimes voice acting to go along with the text.\"\n    show sylvie green smile\n    s \"I see! That certainly sounds like fun. I actually used to make webcomics way back when, so I've got lots of story ideas.\"\n    m \"That's great! So...would you be interested in working with me as an artist?\"\n    s \"I'd love to!\"\n    jump marry"
+        }
+      },
+      {
+        "id": "label:marry",
+        "label": "Label: marry",
+        "title": "<b>marry</b><br>Tipe: ending_good<br>File: script.rpy:159<br>Reachable: Ya<br>Preview: \"And so, we become a visual novel creating duo.\"",
+        "color": {
+          "background": "#15803d",
+          "border": "#22c55e",
+          "highlight": {
+            "background": "#3b82f6",
+            "border": "#60a5fa"
+          }
+        },
+        "borderWidth": 3,
+        "shape": "diamond",
+        "font": {
+          "color": "#ffffff",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 10,
+        "details": {
+          "name": "marry",
+          "type": "ending_good",
+          "file": "script.rpy",
+          "line": 159,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": true,
+          "dialogue": "\"And so, we become a visual novel creating duo.\"",
+          "variables": [],
+          "code_snippet": "    scene black\n    with dissolve\n    \"And so, we become a visual novel creating duo.\"\n    scene bg club\n    with dissolve\n    \"Over the years, we make lots of games and have a lot of fun making them.\"\n    if book:\n    \"We take turns coming up with stories and characters and support each other to make some great games!\"\n    \"And one day...\"\n    show sylvie blue normal\n    with dissolve\n    s \"Hey...\"\n    m \"Yes?\"\n    show sylvie blue giggle\n    s \"Will you marry me?\""
+        }
+      },
+      {
+        "id": "label:later",
+        "label": "Label: later",
+        "title": "<b>later</b><br>Tipe: ending_normal<br>File: script.rpy:237<br>Reachable: Ya<br>Preview: \"I can't get up the nerve to ask right now. With a gulp, I decide to ask her ...",
+        "color": {
+          "background": "#047857",
+          "border": "#10b981",
+          "highlight": {
+            "background": "#3b82f6",
+            "border": "#60a5fa"
+          }
+        },
+        "borderWidth": 3,
+        "shape": "diamond",
+        "font": {
+          "color": "#ffffff",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 10,
+        "details": {
+          "name": "later",
+          "type": "ending_normal",
+          "file": "script.rpy",
+          "line": 237,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": true,
+          "dialogue": "\"I can't get up the nerve to ask right now. With a gulp, I decide to ask her ...",
+          "variables": [],
+          "code_snippet": "    \"I can't get up the nerve to ask right now. With a gulp, I decide to ask her later.\"\n    scene black\n    with dissolve\n    \"But I'm an indecisive person.\"\n    \"I couldn't ask her that day and I end up never being able to ask her.\"\n    \"I guess I'll never know the answer to my question now...\"\n    \"{b}Bad Ending{/b}.\"\n    return"
+        }
+      },
+      {
+        "id": "menu:menu_start_L40",
+        "label": "Pilihan Menu: As soon as she catches my...",
+        "title": "<b>Menu (L40)</b><br>Tipe: menu<br>File: script.rpy:40<br>Reachable: Ya<br>Preview: As soon as she catches my eye, I decide...",
+        "color": {
+          "background": "#7e22ce",
+          "border": "#a855f7",
+          "highlight": {
+            "background": "#3b82f6",
+            "border": "#60a5fa"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "hexagon",
+        "font": {
+          "color": "#ffffff",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 10,
+        "details": {
+          "name": "Menu (L40)",
+          "type": "menu",
+          "file": "script.rpy",
+          "line": 40,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "As soon as she catches my eye, I decide...",
+          "variables": [],
+          "code_snippet": "menu: # line 40\n  As soon as she catches my eye, I decide..."
+        }
+      },
+      {
+        "id": "choice:menu_start_L40_c1",
+        "label": "Opsi: \"To ask her right awa...\"",
+        "title": "<b>Opsi 1</b><br>Tipe: choice<br>File: script.rpy:42<br>Reachable: Ya<br>Preview: To ask her right away.",
+        "color": {
+          "background": "#0369a1",
+          "border": "#38bdf8",
+          "highlight": {
+            "background": "#3b82f6",
+            "border": "#60a5fa"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "box",
+        "font": {
+          "color": "#ffffff",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 10,
+        "details": {
+          "name": "Opsi 1",
+          "type": "choice",
+          "file": "script.rpy",
+          "line": 42,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "To ask her right away.",
+          "variables": [],
+          "code_snippet": "\"To ask her right away.\":"
+        }
+      },
+      {
+        "id": "choice:menu_start_L40_c2",
+        "label": "Opsi: \"To ask her later....\"",
+        "title": "<b>Opsi 2</b><br>Tipe: choice<br>File: script.rpy:47<br>Reachable: Ya<br>Preview: To ask her later.",
+        "color": {
+          "background": "#0369a1",
+          "border": "#38bdf8",
+          "highlight": {
+            "background": "#3b82f6",
+            "border": "#60a5fa"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "box",
+        "font": {
+          "color": "#ffffff",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 10,
+        "details": {
+          "name": "Opsi 2",
+          "type": "choice",
+          "file": "script.rpy",
+          "line": 47,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "To ask her later.",
+          "variables": [],
+          "code_snippet": "\"To ask her later.\":"
+        }
+      },
+      {
+        "id": "menu:menu_rightaway_L97",
+        "label": "Pilihan Menu: Line 97",
+        "title": "<b>Menu (L97)</b><br>Tipe: menu<br>File: script.rpy:97<br>Reachable: Ya<br>Preview: ",
+        "color": {
+          "background": "#7e22ce",
+          "border": "#a855f7",
+          "highlight": {
+            "background": "#3b82f6",
+            "border": "#60a5fa"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "hexagon",
+        "font": {
+          "color": "#ffffff",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 10,
+        "details": {
+          "name": "Menu (L97)",
+          "type": "menu",
+          "file": "script.rpy",
+          "line": 97,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "",
+          "variables": [],
+          "code_snippet": "menu: # line 97\n  "
+        }
+      },
+      {
+        "id": "choice:menu_rightaway_L97_c1",
+        "label": "Opsi: \"It's a videogame....\"",
+        "title": "<b>Opsi 1</b><br>Tipe: choice<br>File: script.rpy:99<br>Reachable: Ya<br>Preview: It's a videogame.",
+        "color": {
+          "background": "#0369a1",
+          "border": "#38bdf8",
+          "highlight": {
+            "background": "#3b82f6",
+            "border": "#60a5fa"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "box",
+        "font": {
+          "color": "#ffffff",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 10,
+        "details": {
+          "name": "Opsi 1",
+          "type": "choice",
+          "file": "script.rpy",
+          "line": 99,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "It's a videogame.",
+          "variables": [],
+          "code_snippet": "\"It's a videogame.\":"
+        }
+      },
+      {
+        "id": "choice:menu_rightaway_L97_c2",
+        "label": "Opsi: \"It's an interactive ...\"",
+        "title": "<b>Opsi 2</b><br>Tipe: choice<br>File: script.rpy:103<br>Reachable: Ya<br>Preview: It's an interactive book.",
+        "color": {
+          "background": "#0369a1",
+          "border": "#38bdf8",
+          "highlight": {
+            "background": "#3b82f6",
+            "border": "#60a5fa"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "box",
+        "font": {
+          "color": "#ffffff",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 10,
+        "details": {
+          "name": "Opsi 2",
+          "type": "choice",
+          "file": "script.rpy",
+          "line": 103,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "It's an interactive book.",
+          "variables": [],
+          "code_snippet": "\"It's an interactive book.\":"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "label:start",
+        "to": "menu:menu_start_L40",
+        "label": "buka menu",
+        "title": "Transisi: buka menu<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#64748b",
+          "highlight": "#38bdf8"
+        },
+        "width": 1.5,
+        "dashes": false,
+        "font": {
+          "color": "#cbd5e1",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 2,
+          "strokeColor": "#0f172a"
+        }
+      },
+      {
+        "from": "label:rightaway",
+        "to": "menu:menu_rightaway_L97",
+        "label": "buka menu",
+        "title": "Transisi: buka menu<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#64748b",
+          "highlight": "#38bdf8"
+        },
+        "width": 1.5,
+        "dashes": false,
+        "font": {
+          "color": "#cbd5e1",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 2,
+          "strokeColor": "#0f172a"
+        }
+      },
+      {
+        "from": "label:game",
+        "to": "label:marry",
+        "label": "jump marry",
+        "title": "Transisi: jump marry<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#818cf8",
+          "highlight": "#38bdf8"
+        },
+        "width": 2,
+        "dashes": false,
+        "font": {
+          "color": "#cbd5e1",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 2,
+          "strokeColor": "#0f172a"
+        }
+      },
+      {
+        "from": "label:book",
+        "to": "label:marry",
+        "label": "jump marry",
+        "title": "Transisi: jump marry<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#818cf8",
+          "highlight": "#38bdf8"
+        },
+        "width": 2,
+        "dashes": false,
+        "font": {
+          "color": "#cbd5e1",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 2,
+          "strokeColor": "#0f172a"
+        }
+      },
+      {
+        "from": "menu:menu_start_L40",
+        "to": "choice:menu_start_L40_c1",
+        "label": "Pilih: To ask her righ...",
+        "title": "Transisi: Pilih: To ask her right away.<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#38bdf8",
+          "highlight": "#38bdf8"
+        },
+        "width": 2,
+        "dashes": false,
+        "font": {
+          "color": "#cbd5e1",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 2,
+          "strokeColor": "#0f172a"
+        }
+      },
+      {
+        "from": "menu:menu_start_L40",
+        "to": "choice:menu_start_L40_c2",
+        "label": "Pilih: To ask her later.",
+        "title": "Transisi: Pilih: To ask her later.<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#38bdf8",
+          "highlight": "#38bdf8"
+        },
+        "width": 2,
+        "dashes": false,
+        "font": {
+          "color": "#cbd5e1",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 2,
+          "strokeColor": "#0f172a"
+        }
+      },
+      {
+        "from": "choice:menu_start_L40_c1",
+        "to": "label:rightaway",
+        "label": "jump rightaway",
+        "title": "Transisi: jump rightaway<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#818cf8",
+          "highlight": "#38bdf8"
+        },
+        "width": 2,
+        "dashes": false,
+        "font": {
+          "color": "#cbd5e1",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 2,
+          "strokeColor": "#0f172a"
+        }
+      },
+      {
+        "from": "choice:menu_start_L40_c2",
+        "to": "label:later",
+        "label": "jump later",
+        "title": "Transisi: jump later<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#818cf8",
+          "highlight": "#38bdf8"
+        },
+        "width": 2,
+        "dashes": false,
+        "font": {
+          "color": "#cbd5e1",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 2,
+          "strokeColor": "#0f172a"
+        }
+      },
+      {
+        "from": "menu:menu_rightaway_L97",
+        "to": "choice:menu_rightaway_L97_c1",
+        "label": "Pilih: It's a videogame.",
+        "title": "Transisi: Pilih: It's a videogame.<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#38bdf8",
+          "highlight": "#38bdf8"
+        },
+        "width": 2,
+        "dashes": false,
+        "font": {
+          "color": "#cbd5e1",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 2,
+          "strokeColor": "#0f172a"
+        }
+      },
+      {
+        "from": "menu:menu_rightaway_L97",
+        "to": "choice:menu_rightaway_L97_c2",
+        "label": "Pilih: It's an interac...",
+        "title": "Transisi: Pilih: It's an interactive book.<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#38bdf8",
+          "highlight": "#38bdf8"
+        },
+        "width": 2,
+        "dashes": false,
+        "font": {
+          "color": "#cbd5e1",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 2,
+          "strokeColor": "#0f172a"
+        }
+      },
+      {
+        "from": "choice:menu_rightaway_L97_c1",
+        "to": "label:game",
+        "label": "jump game",
+        "title": "Transisi: jump game<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#818cf8",
+          "highlight": "#38bdf8"
+        },
+        "width": 2,
+        "dashes": false,
+        "font": {
+          "color": "#cbd5e1",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 2,
+          "strokeColor": "#0f172a"
+        }
+      },
+      {
+        "from": "choice:menu_rightaway_L97_c2",
+        "to": "label:book",
+        "label": "jump book",
+        "title": "Transisi: jump book<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#818cf8",
+          "highlight": "#38bdf8"
+        },
+        "width": 2,
+        "dashes": false,
+        "font": {
+          "color": "#cbd5e1",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 2,
+          "strokeColor": "#0f172a"
+        }
+      }
+    ]
+  },
+  "status": "PASS",
+  "project_name": "The Question (Ren'Py Canonical Sample)",
+  "files_analyzed": [
+    "script.rpy"
+  ],
+  "total_labels_found": 6,
+  "global_variables_found": [
+    "book"
+  ]
+}

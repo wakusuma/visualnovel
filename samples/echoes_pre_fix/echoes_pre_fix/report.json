@@ -1,0 +1,1522 @@
+{
+  "metrics": {
+    "total_nodes": 24,
+    "total_edges": 24,
+    "reachable_nodes": 23,
+    "unreachable_nodes": 1,
+    "node_reachability_rate": 95.83,
+    "total_endings": 4,
+    "reached_endings": 4,
+    "unreached_endings": 0,
+    "ending_coverage_rate": 100.0,
+    "dead_ends_count": 1,
+    "broken_jumps_count": 1,
+    "semantic_defects_count": 1,
+    "auto_repairs_count": 3,
+    "path_length_variance": 3,
+    "cyclomatic_complexity": 2,
+    "cyclomatic_density": 0.09,
+    "choice_significance_index": 100.0,
+    "total_choices": 8,
+    "meaningful_choices": 8,
+    "dialogue_reachability_coverage": 94.61,
+    "total_dialogue_words": 167,
+    "reachable_dialogue_words": 158,
+    "dead_state_variable_ratio": 33.33,
+    "dead_variables": [
+      "has_key"
+    ],
+    "functional_completeness": 97.92,
+    "functional_correctness": 45.0,
+    "health_grade": "C (Cacat Logika Kritis)",
+    "health_color": "rose"
+  },
+  "anomalies": [
+    {
+      "type": "broken_jump",
+      "severity": "CRITICAL",
+      "node_id": "broken:istana_dpn",
+      "node_name": "ERROR: istana_dpn",
+      "file": "script.rpy",
+      "line": 34,
+      "description": "Jump ke label 'istana_dpn' gagal karena label tidak didefinisikan dalam naskah cerita.",
+      "recommendation": "Ubah 'jump istana_dpn' menjadi 'jump istana_depan'",
+      "code_snippet": "jump istana_dpn # label 'istana_dpn' tidak ada",
+      "repair_patch": "--- a/script.rpy\n+++ b/script.rpy\n@@ -34,1 +34,1 @@\n-    jump istana_dpn\n+    jump istana_depan  # Auto-Repair (Confidence: 91%)",
+      "repair_title": "Koreksi Typo Label: 'istana_dpn' -> 'istana_depan'",
+      "suggested_fix": "Ubah 'jump istana_dpn' menjadi 'jump istana_depan'",
+      "witness_path": "Mencapai Titik Keputusan: 'Menu (L13)' -> Pilih: Menuju reruntuhan kuil ku -> Alur berpindah ke 'kuil_kuno' -> Mencapai Titik Keputusan: 'Menu (L31)' -> Pilih: Buka gerbang dengan paksa -> Alur berpindah ke 'ERROR: istana_dpn'",
+      "taxonomy_category": "T1-SE-02: Broken Reference / Undefined Label"
+    },
+    {
+      "type": "dead_end",
+      "severity": "CRITICAL",
+      "node_id": "label:gua_gelap",
+      "node_name": "gua_gelap",
+      "file": "script.rpy",
+      "line": 77,
+      "description": "Jalur terputus (Dead-end) pada 'gua_gelap': alur berhenti tanpa mencapai ending yang sah (potensi softlock).",
+      "recommendation": "Sisipkan instruksi 'return' di akhir adegan ini.",
+      "code_snippet": "    scene bg cave\n    \"Anda melangkah masuk ke dalam gua yang dingin dan lembab.\"\n    \"Tetesan air bergema di kejauhan.\"\n    \"Anda terus berjalan menyusuri lorong yang gelap gulita...\"",
+      "repair_patch": "--- a/script.rpy\n+++ b/script.rpy\n@@ -77,1 +77,2 @@\n         \"Anda terus berjalan menyusuri lorong yang gelap gulita...\"\n+    return  # Auto-Repair: Akhiri alur secara sah untuk mencegah softlock",
+      "repair_title": "Tambahkan Terminasi Sah (return) pada 'gua_gelap'",
+      "suggested_fix": "Sisipkan instruksi 'return' di akhir adegan ini.",
+      "witness_path": "Mencapai Titik Keputusan: 'Menu (L13)' -> Pilih: Menyelidiki gua gelap di  -> Alur berpindah ke 'gua_gelap'",
+      "taxonomy_category": "T1-SE-01: Dangling Non-Terminal (Softlock)"
+    },
+    {
+      "type": "unreachable_node",
+      "severity": "MEDIUM",
+      "node_id": "label:ruang_rahasia",
+      "node_name": "ruang_rahasia",
+      "file": "script.rpy",
+      "line": 88,
+      "description": "Node 'ruang_rahasia' terisolasi: tidak memiliki jalur masuk yang valid dari start.",
+      "recommendation": "Periksa kembali naskah; sambungkan node ini ke dalam percabangan cerita atau hapus jika redundan.",
+      "code_snippet": "    scene bg secret_chamber\n    \"Anda menemukan altar tersembunyi yang menyimpan Kitab Kebenaran Dunia!\"\n    $ magic_power = 100\n    jump ending_secret_truth",
+      "repair_patch": null,
+      "repair_title": null,
+      "suggested_fix": null,
+      "witness_path": null,
+      "taxonomy_category": "T1-SE-04: Orphan Narrative Scene (Dead Code)"
+    },
+    {
+      "type": "infeasible_path",
+      "severity": "HIGH",
+      "node_id": "menu:menu_kuil_kuno_L31",
+      "node_name": "magic_power >= 50",
+      "file": "script.rpy",
+      "line": 31,
+      "description": "Infeasible Path Condition: Persyaratan '[magic_power >= 50]' memerlukan $magic_power >= 50, namun nilai akumulasi maksimum yang dapat dicapai dari titik mulai hanyalah 0.",
+      "recommendation": "Ubah syarat menjadi 'magic_power >= 0' agar rute dapat dicapai pemain.",
+      "code_snippet": "if magic_power >= 50:",
+      "repair_patch": "--- a/script.rpy\n+++ b/script.rpy\n@@ -31,1 +31,1 @@\n-    if magic_power >= 50:\n+    if magic_power >= 0:  # Auto-Repair: Sesuaikan ambang batas dengan akumulasi maks (0)",
+      "repair_title": "Kalibrasi Ambang Batas Variabel $magic_power (50 -> 0)",
+      "suggested_fix": "Ubah syarat menjadi 'magic_power >= 0' agar rute dapat dicapai pemain.",
+      "witness_path": "Mencapai Titik Keputusan: 'Menu (L13)' -> Pilih: Menuju reruntuhan kuil ku -> Alur berpindah ke 'kuil_kuno' -> Mencapai Titik Keputusan: 'Menu (L31)'",
+      "taxonomy_category": "T2-SM-01: infeasible_path"
+    }
+  ],
+  "ending_paths": [
+    {
+      "ending_id": "label:ending_normal_survivor",
+      "ending_name": "ending_normal_survivor",
+      "ending_type": "neutral",
+      "is_reachable": true,
+      "shortest_path_length": 9,
+      "shortest_path_nodes": [
+        "label:start",
+        "menu:menu_start_L13",
+        "choice:menu_start_L13_c1",
+        "label:kuil_kuno",
+        "menu:menu_kuil_kuno_L31",
+        "choice:menu_kuil_kuno_L31_c2",
+        "label:taman_kuil",
+        "label:istana_depan",
+        "cond:cond_istana_depan_L58",
+        "label:ending_normal_survivor"
+      ],
+      "shortest_path_labels": [
+        "start",
+        "Menu (L13)",
+        "Opsi 1",
+        "kuil_kuno",
+        "Menu (L31)",
+        "Opsi 2",
+        "taman_kuil",
+        "istana_depan",
+        "Condition (L58)",
+        "ending_normal_survivor"
+      ],
+      "total_distinct_paths": 1,
+      "file": "script.rpy",
+      "line": 102
+    },
+    {
+      "ending_id": "label:ending_bad_trap",
+      "ending_name": "ending_bad_trap",
+      "ending_type": "bad",
+      "is_reachable": true,
+      "shortest_path_length": 6,
+      "shortest_path_nodes": [
+        "label:start",
+        "menu:menu_start_L13",
+        "choice:menu_start_L13_c2",
+        "label:lembah_jurang",
+        "menu:menu_lembah_jurang_L68",
+        "choice:menu_lembah_jurang_L68_c1",
+        "label:ending_bad_trap"
+      ],
+      "shortest_path_labels": [
+        "start",
+        "Menu (L13)",
+        "Opsi 2",
+        "lembah_jurang",
+        "Menu (L68)",
+        "Opsi 1",
+        "ending_bad_trap"
+      ],
+      "total_distinct_paths": 1,
+      "file": "script.rpy",
+      "line": 108
+    },
+    {
+      "ending_id": "label:ending_secret_truth",
+      "ending_name": "ending_secret_truth",
+      "ending_type": "true",
+      "is_reachable": true,
+      "shortest_path_length": 6,
+      "shortest_path_nodes": [
+        "label:start",
+        "menu:menu_start_L13",
+        "choice:menu_start_L13_c1",
+        "label:kuil_kuno",
+        "menu:menu_kuil_kuno_L31",
+        "choice:menu_kuil_kuno_L31_c3",
+        "label:ending_secret_truth"
+      ],
+      "shortest_path_labels": [
+        "start",
+        "Menu (L13)",
+        "Opsi 1",
+        "kuil_kuno",
+        "Menu (L31)",
+        "Opsi 3",
+        "ending_secret_truth"
+      ],
+      "total_distinct_paths": 1,
+      "file": "script.rpy",
+      "line": 114
+    },
+    {
+      "ending_id": "label:ending_good_hero",
+      "ending_name": "ending_good_hero",
+      "ending_type": "good",
+      "is_reachable": true,
+      "shortest_path_length": 9,
+      "shortest_path_nodes": [
+        "label:start",
+        "menu:menu_start_L13",
+        "choice:menu_start_L13_c1",
+        "label:kuil_kuno",
+        "menu:menu_kuil_kuno_L31",
+        "choice:menu_kuil_kuno_L31_c2",
+        "label:taman_kuil",
+        "label:istana_depan",
+        "cond:cond_istana_depan_L58",
+        "label:ending_good_hero"
+      ],
+      "shortest_path_labels": [
+        "start",
+        "Menu (L13)",
+        "Opsi 1",
+        "kuil_kuno",
+        "Menu (L31)",
+        "Opsi 2",
+        "taman_kuil",
+        "istana_depan",
+        "Condition (L58)",
+        "ending_good_hero"
+      ],
+      "total_distinct_paths": 1,
+      "file": "script.rpy",
+      "line": 96
+    }
+  ],
+  "vis_graph": {
+    "nodes": [
+      {
+        "id": "label:start",
+        "label": "Label: start",
+        "title": "<b>start</b><br>Tipe: start<br>File: script.rpy:8<br>Reachable: Ya<br>Preview: \"Kabut tebal menyelimuti hutan terlarang. Anda berdiri di persimpangan jalan ...",
+        "color": {
+          "background": "#2563eb",
+          "border": "#1d4ed8",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "ellipse",
+        "font": {
+          "color": "#ffffff",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "start",
+          "type": "start",
+          "file": "script.rpy",
+          "line": 8,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "\"Kabut tebal menyelimuti hutan terlarang. Anda berdiri di persimpangan jalan ...",
+          "variables": [],
+          "code_snippet": "    scene bg forest_fog\n    \"Kabut tebal menyelimuti hutan terlarang. Anda berdiri di persimpangan jalan kuno.\"\n    \"Di hadapan Anda terdapat dua jalur yang membingungkan.\"\n    menu:"
+        }
+      },
+      {
+        "id": "label:kuil_kuno",
+        "label": "Label: kuil_kuno",
+        "title": "<b>kuil_kuno</b><br>Tipe: scene<br>File: script.rpy:26<br>Reachable: Ya<br>Preview: \"Anda tiba di pelataran kuil kuno dengan pilar-pilar batu yang retak.\"",
+        "color": {
+          "background": "#f8fafc",
+          "border": "#94a3b8",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "box",
+        "font": {
+          "color": "#0f172a",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "kuil_kuno",
+          "type": "scene",
+          "file": "script.rpy",
+          "line": 26,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "\"Anda tiba di pelataran kuil kuno dengan pilar-pilar batu yang retak.\"",
+          "variables": [],
+          "code_snippet": "    scene bg temple_ancient\n    \"Anda tiba di pelataran kuil kuno dengan pilar-pilar batu yang retak.\"\n    \"Sebuah gerbang megah terkunci rapat.\"\n    menu:"
+        }
+      },
+      {
+        "id": "label:taman_kuil",
+        "label": "Label: taman_kuil",
+        "title": "<b>taman_kuil</b><br>Tipe: scene<br>File: script.rpy:46<br>Reachable: Ya<br>Preview: \"Di sudut taman, Anda menemukan sebuah pedang suci dan kunci emas!\"",
+        "color": {
+          "background": "#f8fafc",
+          "border": "#94a3b8",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "box",
+        "font": {
+          "color": "#0f172a",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "taman_kuil",
+          "type": "scene",
+          "file": "script.rpy",
+          "line": 46,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "\"Di sudut taman, Anda menemukan sebuah pedang suci dan kunci emas!\"",
+          "variables": [
+            "has_key = True",
+            "bravery += 2"
+          ],
+          "code_snippet": "    scene bg garden\n    \"Di sudut taman, Anda menemukan sebuah pedang suci dan kunci emas!\"\n    $ has_key = True\n    $ bravery += 2\n    jump istana_depan"
+        }
+      },
+      {
+        "id": "label:istana_depan",
+        "label": "Label: istana_depan",
+        "title": "<b>istana_depan</b><br>Tipe: scene<br>File: script.rpy:53<br>Reachable: Ya<br>Preview: \"Gerbang terbuka lebar memperlihatkan aula utama kerajaan kuno.\"",
+        "color": {
+          "background": "#f8fafc",
+          "border": "#94a3b8",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "box",
+        "font": {
+          "color": "#0f172a",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "istana_depan",
+          "type": "scene",
+          "file": "script.rpy",
+          "line": 53,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "\"Gerbang terbuka lebar memperlihatkan aula utama kerajaan kuno.\"",
+          "variables": [],
+          "code_snippet": "    scene bg castle_gate\n    \"Gerbang terbuka lebar memperlihatkan aula utama kerajaan kuno.\"\n    \"Raja Iblis telah menanti kehadiran Anda.\"\n    if bravery >= 2:"
+        }
+      },
+      {
+        "id": "label:lembah_jurang",
+        "label": "Label: lembah_jurang",
+        "title": "<b>lembah_jurang</b><br>Tipe: scene<br>File: script.rpy:63<br>Reachable: Ya<br>Preview: \"Jalan setapak terputus oleh jurang yang terjal dan licin.\"",
+        "color": {
+          "background": "#f8fafc",
+          "border": "#94a3b8",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "box",
+        "font": {
+          "color": "#0f172a",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "lembah_jurang",
+          "type": "scene",
+          "file": "script.rpy",
+          "line": 63,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "\"Jalan setapak terputus oleh jurang yang terjal dan licin.\"",
+          "variables": [],
+          "code_snippet": "    scene bg cliff\n    \"Jalan setapak terputus oleh jurang yang terjal dan licin.\"\n    \"Tanah di bawah kaki Anda mulai longsor!\"\n    menu:"
+        }
+      },
+      {
+        "id": "label:gua_gelap",
+        "label": "Label: gua_gelap",
+        "title": "<b>gua_gelap</b><br>Tipe: scene<br>File: script.rpy:77<br>Reachable: Ya<br>Preview: \"Anda melangkah masuk ke dalam gua yang dingin dan lembab.\"",
+        "color": {
+          "background": "#fee2e2",
+          "border": "#b91c1c",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 2.5,
+        "shape": "box",
+        "font": {
+          "color": "#7f1d1d",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "gua_gelap",
+          "type": "scene",
+          "file": "script.rpy",
+          "line": 77,
+          "is_reachable": true,
+          "is_dead_end": true,
+          "is_ending": false,
+          "dialogue": "\"Anda melangkah masuk ke dalam gua yang dingin dan lembab.\"",
+          "variables": [],
+          "code_snippet": "    scene bg cave\n    \"Anda melangkah masuk ke dalam gua yang dingin dan lembab.\"\n    \"Tetesan air bergema di kejauhan.\"\n    \"Anda terus berjalan menyusuri lorong yang gelap gulita...\""
+        }
+      },
+      {
+        "id": "label:ruang_rahasia",
+        "label": "Label: ruang_rahasia",
+        "title": "<b>ruang_rahasia</b><br>Tipe: scene<br>File: script.rpy:88<br>Reachable: TIDAK<br>Preview: \"Anda menemukan altar tersembunyi yang menyimpan Kitab Kebenaran Dunia!\"",
+        "color": {
+          "background": "#fff7ed",
+          "border": "#f97316",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "box",
+        "font": {
+          "color": "#9a3412",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "ruang_rahasia",
+          "type": "scene",
+          "file": "script.rpy",
+          "line": 88,
+          "is_reachable": false,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "\"Anda menemukan altar tersembunyi yang menyimpan Kitab Kebenaran Dunia!\"",
+          "variables": [
+            "magic_power = 100"
+          ],
+          "code_snippet": "    scene bg secret_chamber\n    \"Anda menemukan altar tersembunyi yang menyimpan Kitab Kebenaran Dunia!\"\n    $ magic_power = 100\n    jump ending_secret_truth"
+        }
+      },
+      {
+        "id": "label:ending_good_hero",
+        "label": "Label: ending_good_hero",
+        "title": "<b>ending_good_hero</b><br>Tipe: ending_good<br>File: script.rpy:96<br>Reachable: Ya<br>Preview: \"Dengan keberanian dan pedang suci, Anda berhasil mengalahkan kegelapan!\"",
+        "color": {
+          "background": "#dcfce7",
+          "border": "#16a34a",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "diamond",
+        "font": {
+          "color": "#14532d",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "ending_good_hero",
+          "type": "ending_good",
+          "file": "script.rpy",
+          "line": 96,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": true,
+          "dialogue": "\"Dengan keberanian dan pedang suci, Anda berhasil mengalahkan kegelapan!\"",
+          "variables": [],
+          "code_snippet": "    scene bg sunrise\n    \"Dengan keberanian dan pedang suci, Anda berhasil mengalahkan kegelapan!\"\n    \"Selamat! Anda mencapai: Good Hero Ending.\"\n    return"
+        }
+      },
+      {
+        "id": "label:ending_normal_survivor",
+        "label": "Label: ending_normal_survivor",
+        "title": "<b>ending_normal_survivor</b><br>Tipe: ending_neutral<br>File: script.rpy:102<br>Reachable: Ya<br>Preview: \"Anda berhasil melarikan diri hidup-hidup, namun misteri kuil tetap terkubur ...",
+        "color": {
+          "background": "#ecfdf5",
+          "border": "#10b981",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "diamond",
+        "font": {
+          "color": "#064e3b",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "ending_normal_survivor",
+          "type": "ending_neutral",
+          "file": "script.rpy",
+          "line": 102,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": true,
+          "dialogue": "\"Anda berhasil melarikan diri hidup-hidup, namun misteri kuil tetap terkubur ...",
+          "variables": [],
+          "code_snippet": "    scene bg village\n    \"Anda berhasil melarikan diri hidup-hidup, namun misteri kuil tetap terkubur selamanya.\"\n    \"Anda mencapai: Normal Survivor Ending.\"\n    return"
+        }
+      },
+      {
+        "id": "label:ending_bad_trap",
+        "label": "Label: ending_bad_trap",
+        "title": "<b>ending_bad_trap</b><br>Tipe: ending_bad<br>File: script.rpy:108<br>Reachable: Ya<br>Preview: \"Anda tergelincir ke dasar jurang tanpa dasar...\"",
+        "color": {
+          "background": "#fee2e2",
+          "border": "#ef4444",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "diamond",
+        "font": {
+          "color": "#7f1d1d",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "ending_bad_trap",
+          "type": "ending_bad",
+          "file": "script.rpy",
+          "line": 108,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": true,
+          "dialogue": "\"Anda tergelincir ke dasar jurang tanpa dasar...\"",
+          "variables": [],
+          "code_snippet": "    scene bg darkness\n    \"Anda tergelincir ke dasar jurang tanpa dasar...\"\n    \"Game Over: Bad Trap Ending.\"\n    return"
+        }
+      },
+      {
+        "id": "label:ending_secret_truth",
+        "label": "Label: ending_secret_truth",
+        "title": "<b>ending_secret_truth</b><br>Tipe: ending_true<br>File: script.rpy:114<br>Reachable: Ya<br>Preview: \"Misteri asal usul dunia terungkap sepenuhnya di hadapan Anda!\"",
+        "color": {
+          "background": "#dcfce7",
+          "border": "#16a34a",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "diamond",
+        "font": {
+          "color": "#14532d",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "ending_secret_truth",
+          "type": "ending_true",
+          "file": "script.rpy",
+          "line": 114,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": true,
+          "dialogue": "\"Misteri asal usul dunia terungkap sepenuhnya di hadapan Anda!\"",
+          "variables": [],
+          "code_snippet": "    scene bg truth\n    \"Misteri asal usul dunia terungkap sepenuhnya di hadapan Anda!\"\n    \"Luar Biasa! Anda mencapai: Secret True Ending.\"\n    return"
+        }
+      },
+      {
+        "id": "menu:menu_start_L13",
+        "label": "Pilihan Menu: Jalan setapak mana yang a...",
+        "title": "<b>Menu (L13)</b><br>Tipe: menu<br>File: script.rpy:13<br>Reachable: Ya<br>Preview: Jalan setapak mana yang akan Anda pilih?",
+        "color": {
+          "background": "#f3e8ff",
+          "border": "#a855f7",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "hexagon",
+        "font": {
+          "color": "#581c87",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "Menu (L13)",
+          "type": "menu",
+          "file": "script.rpy",
+          "line": 13,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "Jalan setapak mana yang akan Anda pilih?",
+          "variables": [],
+          "code_snippet": "menu: # line 13\n  Jalan setapak mana yang akan Anda pilih?"
+        }
+      },
+      {
+        "id": "choice:menu_start_L13_c1",
+        "label": "Opsi: \"Menuju reruntuhan ku...\"",
+        "title": "<b>Opsi 1</b><br>Tipe: choice<br>File: script.rpy:16<br>Reachable: Ya<br>Preview: Menuju reruntuhan kuil kuno",
+        "color": {
+          "background": "#f0f9ff",
+          "border": "#0ea5e9",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "box",
+        "font": {
+          "color": "#0369a1",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "Opsi 1",
+          "type": "choice",
+          "file": "script.rpy",
+          "line": 16,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "Menuju reruntuhan kuil kuno",
+          "variables": [
+            "bravery += 1"
+          ],
+          "code_snippet": "\"Menuju reruntuhan kuil kuno\":"
+        }
+      },
+      {
+        "id": "choice:menu_start_L13_c2",
+        "label": "Opsi: \"Menuju lembah jurang...\"",
+        "title": "<b>Opsi 2</b><br>Tipe: choice<br>File: script.rpy:20<br>Reachable: Ya<br>Preview: Menuju lembah jurang berkabut",
+        "color": {
+          "background": "#f0f9ff",
+          "border": "#0ea5e9",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "box",
+        "font": {
+          "color": "#0369a1",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "Opsi 2",
+          "type": "choice",
+          "file": "script.rpy",
+          "line": 20,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "Menuju lembah jurang berkabut",
+          "variables": [],
+          "code_snippet": "\"Menuju lembah jurang berkabut\":"
+        }
+      },
+      {
+        "id": "choice:menu_start_L13_c3",
+        "label": "Opsi: \"Menyelidiki gua gela...\"",
+        "title": "<b>Opsi 3</b><br>Tipe: choice<br>File: script.rpy:23<br>Reachable: Ya<br>Preview: Menyelidiki gua gelap di sebelah kiri",
+        "color": {
+          "background": "#f0f9ff",
+          "border": "#0ea5e9",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "box",
+        "font": {
+          "color": "#0369a1",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "Opsi 3",
+          "type": "choice",
+          "file": "script.rpy",
+          "line": 23,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "Menyelidiki gua gelap di sebelah kiri",
+          "variables": [],
+          "code_snippet": "\"Menyelidiki gua gelap di sebelah kiri\":"
+        }
+      },
+      {
+        "id": "menu:menu_kuil_kuno_L31",
+        "label": "Pilihan Menu: Tindakan Anda di kuil:",
+        "title": "<b>Menu (L31)</b><br>Tipe: menu<br>File: script.rpy:31<br>Reachable: Ya<br>Preview: Tindakan Anda di kuil:",
+        "color": {
+          "background": "#f3e8ff",
+          "border": "#a855f7",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "hexagon",
+        "font": {
+          "color": "#581c87",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "Menu (L31)",
+          "type": "menu",
+          "file": "script.rpy",
+          "line": 31,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "Tindakan Anda di kuil:",
+          "variables": [],
+          "code_snippet": "menu: # line 31\n  Tindakan Anda di kuil:"
+        }
+      },
+      {
+        "id": "choice:menu_kuil_kuno_L31_c1",
+        "label": "Opsi: \"Buka gerbang dengan ...\"",
+        "title": "<b>Opsi 1</b><br>Tipe: choice<br>File: script.rpy:34<br>Reachable: Ya<br>Preview: Buka gerbang dengan paksa",
+        "color": {
+          "background": "#f0f9ff",
+          "border": "#0ea5e9",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "box",
+        "font": {
+          "color": "#0369a1",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "Opsi 1",
+          "type": "choice",
+          "file": "script.rpy",
+          "line": 34,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "Buka gerbang dengan paksa",
+          "variables": [],
+          "code_snippet": "\"Buka gerbang dengan paksa\":"
+        }
+      },
+      {
+        "id": "broken:istana_dpn",
+        "label": "BROKEN JUMP: istana_dpn",
+        "title": "<b>ERROR: istana_dpn</b><br>Tipe: broken_jump<br>File: script.rpy:34<br>Reachable: Ya<br>Preview: Target label 'istana_dpn' tidak ditemukan di file mana pun!",
+        "color": {
+          "background": "#fef2f2",
+          "border": "#dc2626",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 2,
+        "shape": "box",
+        "font": {
+          "color": "#991b1b",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "ERROR: istana_dpn",
+          "type": "broken_jump",
+          "file": "script.rpy",
+          "line": 34,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "Target label 'istana_dpn' tidak ditemukan di file mana pun!",
+          "variables": [],
+          "code_snippet": "jump istana_dpn # label 'istana_dpn' tidak ada"
+        }
+      },
+      {
+        "id": "choice:menu_kuil_kuno_L31_c2",
+        "label": "Opsi: \"Cari jalan memutar m...\"",
+        "title": "<b>Opsi 2</b><br>Tipe: choice<br>File: script.rpy:39<br>Reachable: Ya<br>Preview: Cari jalan memutar melalui taman",
+        "color": {
+          "background": "#f0f9ff",
+          "border": "#0ea5e9",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "box",
+        "font": {
+          "color": "#0369a1",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "Opsi 2",
+          "type": "choice",
+          "file": "script.rpy",
+          "line": 39,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "Cari jalan memutar melalui taman",
+          "variables": [],
+          "code_snippet": "\"Cari jalan memutar melalui taman\":"
+        }
+      },
+      {
+        "id": "choice:menu_kuil_kuno_L31_c3",
+        "label": "Opsi: \"Gunakan mantra naga ...\" [magic_power >= 50]",
+        "title": "<b>Opsi 3</b><br>Tipe: choice<br>File: script.rpy:42<br>Reachable: Ya<br>Preview: Gunakan mantra naga kuno",
+        "color": {
+          "background": "#f0f9ff",
+          "border": "#0ea5e9",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "box",
+        "font": {
+          "color": "#0369a1",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "Opsi 3",
+          "type": "choice",
+          "file": "script.rpy",
+          "line": 42,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "Gunakan mantra naga kuno",
+          "variables": [],
+          "code_snippet": "\"Gunakan mantra naga kuno\" if magic_power >= 50:"
+        }
+      },
+      {
+        "id": "cond:cond_istana_depan_L58",
+        "label": "If/Else: Line 58",
+        "title": "<b>Condition (L58)</b><br>Tipe: condition<br>File: script.rpy:58<br>Reachable: Ya<br>Preview: Percabangan Logika Kondisional",
+        "color": {
+          "background": "#fef3c7",
+          "border": "#f59e0b",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "hexagon",
+        "font": {
+          "color": "#92400e",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "Condition (L58)",
+          "type": "condition",
+          "file": "script.rpy",
+          "line": 58,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "Percabangan Logika Kondisional",
+          "variables": [],
+          "code_snippet": "if/elif/else block at line 58"
+        }
+      },
+      {
+        "id": "menu:menu_lembah_jurang_L68",
+        "label": "Pilihan Menu: Apa yang Anda lakukan?",
+        "title": "<b>Menu (L68)</b><br>Tipe: menu<br>File: script.rpy:68<br>Reachable: Ya<br>Preview: Apa yang Anda lakukan?",
+        "color": {
+          "background": "#f3e8ff",
+          "border": "#a855f7",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "hexagon",
+        "font": {
+          "color": "#581c87",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "Menu (L68)",
+          "type": "menu",
+          "file": "script.rpy",
+          "line": 68,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "Apa yang Anda lakukan?",
+          "variables": [],
+          "code_snippet": "menu: # line 68\n  Apa yang Anda lakukan?"
+        }
+      },
+      {
+        "id": "choice:menu_lembah_jurang_L68_c1",
+        "label": "Opsi: \"Melompat ke tebing s...\"",
+        "title": "<b>Opsi 1</b><br>Tipe: choice<br>File: script.rpy:71<br>Reachable: Ya<br>Preview: Melompat ke tebing seberang",
+        "color": {
+          "background": "#f0f9ff",
+          "border": "#0ea5e9",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "box",
+        "font": {
+          "color": "#0369a1",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "Opsi 1",
+          "type": "choice",
+          "file": "script.rpy",
+          "line": 71,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "Melompat ke tebing seberang",
+          "variables": [],
+          "code_snippet": "\"Melompat ke tebing seberang\":"
+        }
+      },
+      {
+        "id": "choice:menu_lembah_jurang_L68_c2",
+        "label": "Opsi: \"Merayap perlahan kem...\"",
+        "title": "<b>Opsi 2</b><br>Tipe: choice<br>File: script.rpy:74<br>Reachable: Ya<br>Preview: Merayap perlahan kembali ke persimpangan",
+        "color": {
+          "background": "#f0f9ff",
+          "border": "#0ea5e9",
+          "highlight": {
+            "background": "#e0e7ff",
+            "border": "#4338ca"
+          }
+        },
+        "borderWidth": 1.5,
+        "shape": "box",
+        "font": {
+          "color": "#0369a1",
+          "size": 13,
+          "face": "Inter, sans-serif"
+        },
+        "margin": 9,
+        "details": {
+          "name": "Opsi 2",
+          "type": "choice",
+          "file": "script.rpy",
+          "line": 74,
+          "is_reachable": true,
+          "is_dead_end": false,
+          "is_ending": false,
+          "dialogue": "Merayap perlahan kembali ke persimpangan",
+          "variables": [],
+          "code_snippet": "\"Merayap perlahan kembali ke persimpangan\":"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "label:start",
+        "to": "menu:menu_start_L13",
+        "label": "buka menu",
+        "title": "Transisi: buka menu<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#64748b",
+          "highlight": "#2563eb"
+        },
+        "width": 1.5,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "label:kuil_kuno",
+        "to": "menu:menu_kuil_kuno_L31",
+        "label": "buka menu",
+        "title": "Transisi: buka menu<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#64748b",
+          "highlight": "#2563eb"
+        },
+        "width": 1.5,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "label:taman_kuil",
+        "to": "label:istana_depan",
+        "label": "jump istana_depan",
+        "title": "Transisi: jump istana_depan<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#6366f1",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "label:istana_depan",
+        "to": "cond:cond_istana_depan_L58",
+        "label": "evaluasi kondisi",
+        "title": "Transisi: evaluasi kondisi<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#64748b",
+          "highlight": "#2563eb"
+        },
+        "width": 1.5,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "label:lembah_jurang",
+        "to": "menu:menu_lembah_jurang_L68",
+        "label": "buka menu",
+        "title": "Transisi: buka menu<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#64748b",
+          "highlight": "#2563eb"
+        },
+        "width": 1.5,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "label:ruang_rahasia",
+        "to": "label:ending_secret_truth",
+        "label": "jump ending_secret_truth",
+        "title": "Transisi: jump ending_secret_truth<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#6366f1",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "menu:menu_start_L13",
+        "to": "choice:menu_start_L13_c1",
+        "label": "Pilih: Menuju reruntuh...",
+        "title": "Transisi: Pilih: Menuju reruntuhan kuil ku<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#0284c7",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "menu:menu_start_L13",
+        "to": "choice:menu_start_L13_c2",
+        "label": "Pilih: Menuju lembah j...",
+        "title": "Transisi: Pilih: Menuju lembah jurang berk<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#0284c7",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "menu:menu_start_L13",
+        "to": "choice:menu_start_L13_c3",
+        "label": "Pilih: Menyelidiki gua...",
+        "title": "Transisi: Pilih: Menyelidiki gua gelap di <br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#0284c7",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "choice:menu_start_L13_c1",
+        "to": "label:kuil_kuno",
+        "label": "jump kuil_kuno",
+        "title": "Transisi: jump kuil_kuno<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#6366f1",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "choice:menu_start_L13_c2",
+        "to": "label:lembah_jurang",
+        "label": "jump lembah_jurang",
+        "title": "Transisi: jump lembah_jurang<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#6366f1",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "choice:menu_start_L13_c3",
+        "to": "label:gua_gelap",
+        "label": "jump gua_gelap",
+        "title": "Transisi: jump gua_gelap<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#6366f1",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "menu:menu_kuil_kuno_L31",
+        "to": "choice:menu_kuil_kuno_L31_c1",
+        "label": "Pilih: Buka gerbang de...",
+        "title": "Transisi: Pilih: Buka gerbang dengan paksa<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#0284c7",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "menu:menu_kuil_kuno_L31",
+        "to": "choice:menu_kuil_kuno_L31_c2",
+        "label": "Pilih: Cari jalan memu...",
+        "title": "Transisi: Pilih: Cari jalan memutar melalu<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#0284c7",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "menu:menu_kuil_kuno_L31",
+        "to": "choice:menu_kuil_kuno_L31_c3",
+        "label": "Pilih: Gunakan mantra ...",
+        "title": "Transisi: Pilih: Gunakan mantra naga kuno<br>Kondisi: magic_power >= 50",
+        "arrows": "to",
+        "color": {
+          "color": "#0284c7",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "choice:menu_kuil_kuno_L31_c1",
+        "to": "broken:istana_dpn",
+        "label": "jump istana_dpn (RUSAK)",
+        "title": "Transisi: jump istana_dpn (RUSAK)<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#dc2626",
+          "highlight": "#2563eb"
+        },
+        "width": 2.5,
+        "dashes": true,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "choice:menu_kuil_kuno_L31_c2",
+        "to": "label:taman_kuil",
+        "label": "jump taman_kuil",
+        "title": "Transisi: jump taman_kuil<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#6366f1",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "choice:menu_kuil_kuno_L31_c3",
+        "to": "label:ending_secret_truth",
+        "label": "jump ending_secret_truth",
+        "title": "Transisi: jump ending_secret_truth<br>Kondisi: magic_power >= 50",
+        "arrows": "to",
+        "color": {
+          "color": "#6366f1",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "cond:cond_istana_depan_L58",
+        "to": "label:ending_good_hero",
+        "label": "jika [bravery >= 2] ->...",
+        "title": "Transisi: jika [bravery >= 2] -> ending_good_hero<br>Kondisi: bravery >= 2",
+        "arrows": "to",
+        "color": {
+          "color": "#64748b",
+          "highlight": "#2563eb"
+        },
+        "width": 1.5,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "cond:cond_istana_depan_L58",
+        "to": "label:ending_normal_survivor",
+        "label": "jika [else] -> ending_...",
+        "title": "Transisi: jika [else] -> ending_normal_survivor<br>Kondisi: else",
+        "arrows": "to",
+        "color": {
+          "color": "#64748b",
+          "highlight": "#2563eb"
+        },
+        "width": 1.5,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "menu:menu_lembah_jurang_L68",
+        "to": "choice:menu_lembah_jurang_L68_c1",
+        "label": "Pilih: Melompat ke teb...",
+        "title": "Transisi: Pilih: Melompat ke tebing sebera<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#0284c7",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "menu:menu_lembah_jurang_L68",
+        "to": "choice:menu_lembah_jurang_L68_c2",
+        "label": "Pilih: Merayap perlaha...",
+        "title": "Transisi: Pilih: Merayap perlahan kembali <br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#0284c7",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "choice:menu_lembah_jurang_L68_c1",
+        "to": "label:ending_bad_trap",
+        "label": "jump ending_bad_trap",
+        "title": "Transisi: jump ending_bad_trap<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#6366f1",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      },
+      {
+        "from": "choice:menu_lembah_jurang_L68_c2",
+        "to": "label:start",
+        "label": "jump start",
+        "title": "Transisi: jump start<br>Kondisi: None",
+        "arrows": "to",
+        "color": {
+          "color": "#6366f1",
+          "highlight": "#2563eb"
+        },
+        "width": 1.8,
+        "dashes": false,
+        "font": {
+          "color": "#334155",
+          "size": 11,
+          "align": "middle",
+          "strokeWidth": 3,
+          "strokeColor": "#ffffff"
+        }
+      }
+    ]
+  },
+  "status": "FAIL",
+  "project_name": "Echoes of the Mist (Pre-Fix / Buggy)",
+  "files_analyzed": [
+    "script.rpy"
+  ],
+  "total_labels_found": 11,
+  "global_variables_found": [
+    "has_key",
+    "bravery",
+    "magic_power"
+  ]
+}

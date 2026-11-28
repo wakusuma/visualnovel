@@ -1,0 +1,31 @@
+{
+  "id": "echoes_post_fix",
+  "name": "Echoes of the Mist (Post-Fix / Corrected)",
+  "created_at": "2026-11-19 15:29:18",
+  "timestamp": 1795076958.786866,
+  "files_count": 1,
+  "file_names": [
+    "script.rpy"
+  ],
+  "total_size_bytes": 3526,
+  "metrics": {
+    "total_nodes": 26,
+    "total_edges": 28,
+    "reachable_nodes": 26,
+    "unreachable_nodes": 0,
+    "node_reachability_rate": 100.0,
+    "total_endings": 4,
+    "reached_endings": 4,
+    "unreached_endings": 0,
+    "ending_coverage_rate": 100.0,
+    "dead_ends_count": 0,
+    "broken_jumps_count": 0,
+    "cyclomatic_complexity": 4,
+    "functional_completeness": 100.0,
+    "functional_correctness": 100.0,
+    "health_grade": "A (Valid Penuh / Ideal)",
+    "health_color": "emerald"
+  },
+  "status": "PASS",
+  "health_grade": "A (Valid Penuh / Ideal)"
+}

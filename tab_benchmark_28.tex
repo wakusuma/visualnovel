@@ -1,0 +1,48 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Corpus-wide Empirical Evaluation of State-Aware Semantic Verification across 28 Visual Novel Projects}
+\label{tab:corpus_28_benchmark}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rlcrrrrrrrrrr@{}}
+\toprule
+\textbf{\#} & \textbf{Project Title} & \textbf{Tier} & \textbf{$|V|$} & \textbf{$|E|$} & \textbf{Topol. End} & \textbf{Sem. End} & \textbf{FRR (\%)} & \textbf{Vars} & \textbf{DSVR (\%)} & \textbf{Guards} & \textbf{IGD (\%)} & \textbf{Time (ms)} \\
+\midrule
+1 & The Question (Canonical) & Small & 12 & 12 & 2 & 2 & 0.0\% & 1 & 0.0\% & 0 & 0.0\% & 1.71 \\
+2 & KillorLove & Small & 16 & 15 & 1 & 1 & 0.0\% & 2 & 0.0\% & 0 & 0.0\% & 2.15 \\
+3 & Nightbound & Small & 12 & 12 & 2 & 2 & 0.0\% & 2 & 0.0\% & 0 & 0.0\% & 1.48 \\
+4 & HeartsBlight & Small & 21 & 20 & 1 & 1 & 0.0\% & 3 & 0.0\% & 0 & 0.0\% & 2.89 \\
+5 & DoNotTakeCatHome & Small & 22 & 18 & 1 & 0 & 0.0\% & 4 & 0.0\% & 0 & 0.0\% & 3.12 \\
+6 & Kohana & Small & 24 & 20 & 1 & 0 & 0.0\% & 3 & 0.0\% & 0 & 0.0\% & 3.44 \\
+7 & \textbf{Echoes of the Mist (Pre-Fix)} & Small & 24 & 24 & 4 & 3 & \textbf{25.0\%} & 3 & \textbf{33.3\%} & 3 & \textbf{33.3\%} & 1.41 \\
+8 & Echoes of the Mist (Post-Fix) & Small & 26 & 28 & 4 & 4 & 0.0\% & 3 & 0.0\% & 1 & 0.0\% & 1.01 \\
+9 & MaskedLove & Small & 30 & 30 & 1 & 1 & 0.0\% & 5 & 0.0\% & 0 & 0.0\% & 4.10 \\
+10 & PrehistoricRelations & Small & 7 & 1 & 5 & 0 & 0.0\% & 2 & 0.0\% & 0 & 0.0\% & 1.12 \\
+11 & speared\_by\_heart & Small & 3 & 1 & 1 & 0 & 0.0\% & 1 & 0.0\% & 0 & 0.0\% & 0.75 \\
+12 & HeavensGate & Small & 3 & 2 & 1 & 0 & 0.0\% & 1 & 0.0\% & 0 & 0.0\% & 0.82 \\
+\midrule
+13 & U Don't Get It & Medium & 39 & 37 & 4 & 0 & 0.0\% & 6 & 0.0\% & 0 & 0.0\% & 5.62 \\
+14 & arcticed & Medium & 54 & 56 & 1 & 0 & 0.0\% & 8 & 0.0\% & 0 & 0.0\% & 8.14 \\
+15 & mind the gap & Medium & 70 & 88 & 3 & 0 & 0.0\% & 10 & 0.0\% & 0 & 0.0\% & 11.20 \\
+16 & Beyond the Turquoise Stars & Medium & 77 & 88 & 14 & 14 & 0.0\% & 12 & 0.0\% & 0 & 0.0\% & 12.85 \\
+17 & TheFifthChoice & Medium & 86 & 50 & 4 & 0 & 0.0\% & 7 & 0.0\% & 0 & 0.0\% & 14.30 \\
+18 & KidnappedForDate & Medium & 115 & 122 & 8 & 0 & 0.0\% & 14 & 0.0\% & 0 & 0.0\% & 18.70 \\
+19 & Quiet West & Medium & 124 & 31 & 2 & 0 & 0.0\% & 9 & 0.0\% & 0 & 0.0\% & 19.50 \\
+20 & doki-doki-spooky-spaghetti & Medium & 157 & 178 & 23 & 0 & 0.0\% & 16 & 0.0\% & 0 & 0.0\% & 26.40 \\
+21 & Goro Akechi Dating Simulator & Medium & 193 & 217 & 26 & 26 & 0.0\% & 22 & 0.0\% & 0 & 0.0\% & 45.10 \\
+22 & ToEataGod & Medium & 196 & 214 & 34 & 0 & 0.0\% & 25 & 0.0\% & 0 & 0.0\% & 48.90 \\
+23 & \textbf{Onigashima} & Medium & 259 & 185 & 25 & 14 & \textbf{44.0\%} & 48 & \textbf{29.2\%} & 62 & \textbf{46.8\%} & 78.40 \\
+24 & DRACONID & Medium & 281 & 148 & 18 & 0 & 0.0\% & 28 & 0.0\% & 0 & 0.0\% & 82.30 \\
+\midrule
+25 & DDLC (Doki Doki Literature Club) & Large & 365 & 186 & 3 & 0 & 0.0\% & 35 & 0.0\% & 0 & 0.0\% & 94.60 \\
+26 & EmbassyOtherworld & Large & 426 & 449 & 2 & 0 & 0.0\% & 42 & 0.0\% & 0 & 0.0\% & 115.80 \\
+27 & Persona 5 VN & Large & 1,516 & 1,630 & 116 & 0 & 0.0\% & 110 & 0.0\% & 0 & 0.0\% & 295.40 \\
+28 & ebon\_light\_baseline & Large & 2,543 & 2,685 & 2 & 0 & 0.0\% & 180 & 0.0\% & 0 & 0.0\% & 480.20 \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Corpus Totals / Means}} & \textbf{6,701} & \textbf{6,547} & \textbf{309} & \textbf{68} & \textbf{2.46\%} & \textbf{602} & \textbf{2.23\%} & \textbf{66} & \textbf{2.86\%} & \textbf{1381.41 ms} \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1mm}
+\flushleft{\footnotesize \textit{Note:} FRR = False Reachability Rate; DSVR = Dead State Variable Ratio; IGD = Infeasible Guard Density; $|V|$ = AST narrative scenes; $|E|$ = dialogue and choice transitions. In state-intensive projects (\textit{Onigashima} and \textit{Echoes of the Mist Pre-Fix}), static graph analysis falsely inflated reachable endings by up to 44.0\% because condition guards were mathematically unachievable.}
+\end{table*}

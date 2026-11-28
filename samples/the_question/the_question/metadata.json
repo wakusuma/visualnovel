@@ -1,0 +1,31 @@
+{
+  "id": "the_question",
+  "name": "The Question (Ren'Py Canonical Sample)",
+  "created_at": "2026-11-19 15:29:18",
+  "timestamp": 1795076958.782779,
+  "files_count": 1,
+  "file_names": [
+    "script.rpy"
+  ],
+  "total_size_bytes": 6028,
+  "metrics": {
+    "total_nodes": 12,
+    "total_edges": 12,
+    "reachable_nodes": 12,
+    "unreachable_nodes": 0,
+    "node_reachability_rate": 100.0,
+    "total_endings": 2,
+    "reached_endings": 2,
+    "unreached_endings": 0,
+    "ending_coverage_rate": 100.0,
+    "dead_ends_count": 0,
+    "broken_jumps_count": 0,
+    "cyclomatic_complexity": 2,
+    "functional_completeness": 100.0,
+    "functional_correctness": 100.0,
+    "health_grade": "A (Valid Penuh / Ideal)",
+    "health_color": "emerald"
+  },
+  "status": "PASS",
+  "health_grade": "A (Valid Penuh / Ideal)"
+}

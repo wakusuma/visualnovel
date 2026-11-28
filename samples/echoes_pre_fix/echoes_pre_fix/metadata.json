@@ -1,0 +1,45 @@
+{
+  "id": "echoes_pre_fix",
+  "name": "Echoes of the Mist (Pre-Fix / Buggy)",
+  "created_at": "2026-11-19 20:27:16",
+  "timestamp": 1795094836.845579,
+  "files_count": 1,
+  "file_names": [
+    "script.rpy"
+  ],
+  "total_size_bytes": 3549,
+  "metrics": {
+    "total_nodes": 24,
+    "total_edges": 24,
+    "reachable_nodes": 23,
+    "unreachable_nodes": 1,
+    "node_reachability_rate": 95.83,
+    "total_endings": 4,
+    "reached_endings": 4,
+    "unreached_endings": 0,
+    "ending_coverage_rate": 100.0,
+    "dead_ends_count": 1,
+    "broken_jumps_count": 1,
+    "semantic_defects_count": 1,
+    "auto_repairs_count": 3,
+    "path_length_variance": 3,
+    "cyclomatic_complexity": 2,
+    "cyclomatic_density": 0.09,
+    "choice_significance_index": 100.0,
+    "total_choices": 8,
+    "meaningful_choices": 8,
+    "dialogue_reachability_coverage": 94.61,
+    "total_dialogue_words": 167,
+    "reachable_dialogue_words": 158,
+    "dead_state_variable_ratio": 33.33,
+    "dead_variables": [
+      "has_key"
+    ],
+    "functional_completeness": 97.92,
+    "functional_correctness": 45.0,
+    "health_grade": "C (Cacat Logika Kritis)",
+    "health_color": "rose"
+  },
+  "status": "FAIL",
+  "health_grade": "C (Cacat Logika Kritis)"
+}
