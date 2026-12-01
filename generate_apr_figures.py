@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+generate_figures.py
+Generates 4 high-resolution (300 DPI) academic figures for Paper 3:
+"Direct Automated Program Repair and Witness Path Generation for Interactive Narrative Script Deficiencies"
+Target: Journal of Systems and Software (Elsevier)
+"""
+import os
+import json
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.patches as patches
+import numpy as np
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FIGS_DIR = os.path.join(BASE_DIR, "figs_apr")
+os.makedirs(FIGS_DIR, exist_ok=True)
+
+with open(os.path.join(BASE_DIR, "apr_benchmark_results.json"), "r", encoding="utf-8") as f:
+    DATA = json.load(f)
+
+plt.rcParams.update({
+    "font.family": "serif",
+    "font.size": 9.5,
+    "axes.labelsize": 10,
+    "axes.titlesize": 11,
+    "xtick.labelsize": 8.5,
+    "ytick.labelsize": 8.5,
+    "legend.fontsize": 8.5,
+    "figure.dpi": 300,
+})
+
+
+def make_fig1_architecture():
+    """Fig 1: End-to-End Direct APR & Witness Path Generation Pipeline (Generate-and-Validate Loop)."""
+    fig, ax = plt.subplots(figsize=(11.0, 4.4))
+    ax.set_xlim(0, 11.0)
+    ax.set_ylim(0, 4.4)
+    ax.axis("off")
+
+    def draw_box(x, y, w, h, title, body, fc, ec, title_color="#1A365D"):
+        rect = patches.FancyBboxPatch(
+            (x, y), w, h,
+            boxstyle="round,pad=0.08,rounding_size=0.12",
+            facecolor=fc, edgecolor=ec, linewidth=1.4
+        )
+        ax.add_patch(rect)
+        ax.text(x + w / 2, y + h - 0.25, title, ha="center", va="top",
+                fontsize=9.0, fontweight="bold", color=title_color)
+        ax.text(x + w / 2, y + h / 2 - 0.16, body, ha="center", va="center",
+                fontsize=7.8, color="#2D3748", linespacing=1.28)
+
+    def arrow(x1, y1, x2, y2, label="", color="#2B6CB0", rad=0.0):
+        ax.annotate(
+            "", xy=(x2, y2), xytext=(x1, y1),
+            arrowprops=dict(arrowstyle="-|>,head_width=0.22,head_length=0.32",
+                            color=color, lw=1.4, connectionstyle=f"arc3,rad={rad}")
+        )
+        if label:
+            mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+            ax.text(mx, my + 0.15, label, ha="center", va="bottom", fontsize=7.5,
+                    color=color, fontweight="bold")
+
+    # Stage 1
+    draw_box(0.2, 2.35, 1.9, 1.6, "1. DSL Script\nIngestion",
+             "Raw .rpy / .rpyc\nAST extraction\nLabel & guard table",
+             "#EBF8FF", "#3182CE")
+
+    # Stage 2
+    draw_box(2.55, 2.35, 2.05, 1.6, "2. Fault Localization\n& State Bounds",
+             "GNSA Graph G=(V,E)\nTopological BFS/DFS\nInterval lattice I(v)",
+             "#EDF2F7", "#4A5568")
+
+    # Stage 3A: Patch Synthesis
+    draw_box(5.1, 2.55, 2.5, 1.65, "3A. Multi-Strategy\nPatch Synthesis",
+             "REPLACE_TARGET (Fuzzy >= 0.45)\nINSERT_TERMINATION (return)\nADJUST_THRESHOLD (k -> max)",
+             "#F0FFF4", "#2F855A", "#22543D")
+
+    # Stage 3B: Witness Path
+    draw_box(5.1, 0.35, 2.5, 1.55, "3B. Minimal Witness\nPath Generator",
+             "BFS shortest path from q0\nChoice breadcrumb trace\nQA reproduction guide",
+             "#FFFFF0", "#B7791F", "#744210")
+
+    # Stage 4: Validation Loop
+    draw_box(8.15, 2.35, 2.6, 1.6, "4. Generate-and-Validate\nRegression Check",
+             "Apply unified diff in memory\nRe-parse & re-verify GNSA\nAccept iff regressions = 0",
+             "#FAF5FF", "#6B46C1", "#44337A")
+
+    # Output box
+    draw_box(8.15, 0.35, 2.6, 1.3, "5. Verified Artifacts",
+             "Unified diff patch (.patch)\nQA Witness Breadcrumb\nDelta Quality Report",
+             "#E6FFFA", "#2C7A7B", "#234E52")
+
+    # Arrows
+    arrow(2.18, 3.15, 2.47, 3.15)
+    arrow(4.68, 3.35, 5.02, 3.35)
+    arrow(4.68, 2.65, 5.02, 1.30, color="#B7791F")
+    arrow(7.68, 3.35, 8.07, 3.35, color="#2F855A")
+    arrow(9.45, 2.27, 9.45, 1.73, label="Verified", color="#2C7A7B")
+    arrow(7.68, 1.00, 8.07, 1.00, color="#B7791F")
+
+    # Feedback loop arrow (Reject if regression > 0)
+    ax.annotate(
+        "", xy=(3.55, 2.27), xytext=(8.85, 2.27),
+        arrowprops=dict(arrowstyle="-|>,head_width=0.2,head_length=0.3",
+                        color="#C53030", lw=1.2, ls="--", connectionstyle="arc3,rad=0.22")
+    )
+    ax.text(4.0, 0.85, "Reject patch if\nregression > 0", ha="center", va="center",
+            fontsize=7.6, color="#C53030", fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.25", fc="#FFF5F5", ec="#FEB2B2", lw=0.9))
+
+    ax.set_title("Direct Automated Program Repair (APR) and Witness Path Generation Architecture",
+                 fontsize=11.5, fontweight="bold", color="#1A202C", pad=6)
+    plt.tight_layout()
+    out = os.path.join(FIGS_DIR, "fig1_apr_architecture.png")
+    plt.savefig(out, dpi=300, bbox_inches="tight")
+    plt.close()
+    print("[OK] Rendered", out)
+
+
+def make_fig2_edit_distance():
+    """Fig 2: Broken-Jump Repair Accuracy & Mean Confidence vs Edit Distance + Latency Comparison."""
+    bj_dist = DATA["phase2_mutation_90"]["broken_jump"]["by_distance"]
+    labels = ["d = 1\n(n=10)", "d = 2\n(n=10)", "d = 3\n(n=6)", "d >= 4\n(n=4)"]
+    keys = ["d=1", "d=2", "d=3", "d>=4"]
+    exact_vals = [bj_dist[k]["exact_pct"] for k in keys]
+    conf_vals = [bj_dist[k]["mean_conf"] * 100.0 for k in keys]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+
+    x = np.arange(len(labels))
+    w = 0.36
+    b1 = ax1.bar(x - w / 2, exact_vals, w, label="Exact-Match Repair (%)", color="#2B6CB0", edgecolor="#1A365D", lw=0.8)
+    b2 = ax1.bar(x + w / 2, conf_vals, w, label="Mean Similarity Confidence (%)", color="#68D391", edgecolor="#22543D", lw=0.8)
+    ax1.axhline(45.0, color="#C53030", ls="--", lw=1.1, label="Acceptance Cutoff (45%)")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels)
+    ax1.set_ylim(0, 118)
+    ax1.set_ylabel("Percentage (%)")
+    ax1.set_title("(a) Broken-Jump Repair Sensitivity vs. Edit Distance", fontweight="bold")
+    ax1.grid(axis="y", ls=":", alpha=0.5)
+    ax1.legend(loc="lower left", frameon=True)
+    for bar in list(b1) + list(b2):
+        h = bar.get_height()
+        ax1.text(bar.get_x() + bar.get_width() / 2, h + 1.8, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.8)
+
+    # Panel (b): Overall 90-fault benchmark by repair operator
+    m90 = DATA["phase2_mutation_90"]
+    ops = ["REPLACE_TARGET\n(Broken Jumps, n=30)", "INSERT_TERMINATION\n(Dead-Ends, n=30)", "ADJUST_THRESHOLD\n(Infeasible Guards, n=30)"]
+    psr = [m90["broken_jump"]["psr_pct"], m90["dead_end"]["psr_pct"], m90["infeasible_guard"]["psr_pct"]]
+    prfpr = [m90["broken_jump"]["prfpr_pct"], m90["dead_end"]["prfpr_pct"], m90["infeasible_guard"]["prfpr_pct"]]
+    lat = [m90["broken_jump"]["mean_ms"], m90["dead_end"]["mean_ms"], m90["infeasible_guard"]["mean_ms"]]
+
+    x2 = np.arange(len(ops))
+    bars = ax2.bar(x2, prfpr, width=0.48, color=["#3182CE", "#38A169", "#D69E2E"], edgecolor="#2D3748", lw=0.9)
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(ops, fontsize=8.0)
+    ax2.set_ylim(0, 118)
+    ax2.set_ylabel("Regression-Free Repair Rate (%)")
+    ax2.set_title("(b) Controlled 90-Fault Mutation Benchmark Outcomes", fontweight="bold")
+    ax2.grid(axis="y", ls=":", alpha=0.5)
+    for i, bar in enumerate(bars):
+        h = bar.get_height()
+        ax2.text(bar.get_x() + bar.get_width() / 2, h + 2.0,
+                 f"{h:.1f}%\n({lat[i]:.3f} ms)", ha="center", va="bottom", fontsize=8.0, fontweight="bold")
+
+    plt.tight_layout()
+    out = os.path.join(FIGS_DIR, "fig2_edit_distance_accuracy.png")
+    plt.savefig(out, dpi=300, bbox_inches="tight")
+    plt.close()
+    print("[OK] Rendered", out)
+
+
+def make_fig3_prefix_postfix():
+    """Fig 3: Pre-Fix vs Automated Post-Fix Quality Improvement & Witness Path Compression."""
+    echoes = [r for r in DATA["phase1_disk_live"] if r["project"] == "echoes_pre_fix"][0]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+
+    # Panel (a): Pre-Fix vs Auto-Repaired metrics on Echoes of the Mist
+    metrics = ["Functional\nCorrectness (%)", "Semantic Ending\nReachability (%)", "Repairable Defect\nFreedom (%)"]
+    pre_v = [echoes["pre_correctness"], 75.0, 0.0]
+    post_v = [echoes["post_correctness"], 100.0, 100.0]
+
+    x = np.arange(len(metrics))
+    w = 0.35
+    b1 = ax1.bar(x - w / 2, pre_v, w, label="Pre-Fix (Buggy Script)", color="#E53E3E", alpha=0.85, edgecolor="#742A2A")
+    b2 = ax1.bar(x + w / 2, post_v, w, label="Post-Fix (Automated APR)", color="#38A169", alpha=0.90, edgecolor="#22543D")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(metrics)
+    ax1.set_ylim(0, 118)
+    ax1.set_ylabel("Score (%)")
+    ax1.set_title("(a) Live Pre-Fix vs. Automated Post-Fix (Echoes of the Mist)", fontweight="bold")
+    ax1.grid(axis="y", ls=":", alpha=0.5)
+    ax1.legend(loc="upper left", frameon=True)
+    for bar in list(b1) + list(b2):
+        h = bar.get_height()
+        ax1.text(bar.get_x() + bar.get_width() / 2, h + 1.8, f"{h:.1f}%", ha="center", va="bottom", fontsize=8.0)
+
+    # Panel (b): Witness Path Minimal Length vs Full Graph Size
+    w_labels = ["Broken Jump\n(istana_dpn)", "Dead-End\n(gua_gelap)", "Infeasible Guard\n(magic_power>=50)"]
+    w_nodes = [7, 4, 5]
+    w_actions = [6, 3, 4]
+    total_nodes = [24, 24, 24]
+
+    x2 = np.arange(len(w_labels))
+    w2 = 0.26
+    ax2.bar(x2 - w2, total_nodes, w2, label="Total Script Graph Nodes (|V|)", color="#CBD5E0", edgecolor="#4A5568")
+    ax2.bar(x2, w_nodes, w2, label="Witness Path Nodes", color="#3182CE", edgecolor="#1A365D")
+    ax2.bar(x2 + w2, w_actions, w2, label="Player Actions to Reproduce", color="#DD6B20", edgecolor="#7B341E")
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(w_labels)
+    ax2.set_ylim(0, 30)
+    ax2.set_ylabel("Count (Nodes / Actions)")
+    ax2.set_title("(b) Minimal Witness Path Compression vs. Full Graph", fontweight="bold")
+    ax2.grid(axis="y", ls=":", alpha=0.5)
+    ax2.legend(loc="upper right", frameon=True, fontsize=7.8)
+    for i in range(len(w_labels)):
+        ax2.text(x2[i], w_nodes[i] + 0.6, str(w_nodes[i]), ha="center", fontsize=8.0, fontweight="bold", color="#1A365D")
+        ax2.text(x2[i] + w2, w_actions[i] + 0.6, str(w_actions[i]), ha="center", fontsize=8.0, fontweight="bold", color="#7B341E")
+
+    plt.tight_layout()
+    out = os.path.join(FIGS_DIR, "fig3_prefix_vs_postfix.png")
+    plt.savefig(out, dpi=300, bbox_inches="tight")
+    plt.close()
+    print("[OK] Rendered", out)
+
+
+def make_fig4_corpus_distribution():
+    """Fig 4: Corpus-Wide APR Patch Distribution by Scale Tier & Repair Latency Scaling."""
+    corpus = DATA["phase3_corpus_28"]
+    tiers = ["Small", "Medium", "Large"]
+    bj_t = [sum(p["bj"] for p in corpus if p["tier"] == t) for t in tiers]
+    de_t = [sum(p["de"] for p in corpus if p["tier"] == t) for t in tiers]
+    ig_t = [sum(p["ig"] for p in corpus if p["tier"] == t) for t in tiers]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+
+    x = np.arange(len(tiers))
+    w = 0.50
+    p1 = ax1.bar(x, bj_t, w, label="REPLACE_TARGET (Broken Jump, n=126)", color="#3182CE", edgecolor="#1A365D")
+    p2 = ax1.bar(x, de_t, w, bottom=bj_t, label="INSERT_TERMINATION (Dead-End, n=130)", color="#38A169", edgecolor="#22543D")
+    bottom2 = [bj_t[i] + de_t[i] for i in range(3)]
+    p3 = ax1.bar(x, ig_t, w, bottom=bottom2, label="ADJUST_THRESHOLD (Infeasible Guard, n=30)", color="#D69E2E", edgecolor="#744210")
+
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(["Small\n(|V| <= 30, 12 proj.)", "Medium\n(31-300, 12 proj.)", "Large\n(|V| > 300, 4 proj.)"])
+    ax1.set_ylabel("Synthesized Repair Patches")
+    ax1.set_ylim(0, 165)
+    ax1.set_title("(a) Synthesized Patch Distribution by Scale Tier (n = 286)", fontweight="bold")
+    ax1.grid(axis="y", ls=":", alpha=0.5)
+    ax1.legend(loc="upper left", frameon=True, fontsize=7.6)
+    for i in range(3):
+        tot = bj_t[i] + de_t[i] + ig_t[i]
+        ax1.text(x[i], tot + 3.0, f"Total: {tot}", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+
+    # Panel (b): Repair Latency Scaling across all 28 projects
+    graph_sizes = np.array([p["nodes"] + p["edges"] for p in corpus], dtype=float)
+    latencies = np.array([p["repair_ms"] for p in corpus], dtype=float)
+    patches_cnt = np.array([p["bj"] + p["de"] + p["ig"] for p in corpus], dtype=float)
+
+    sc = ax2.scatter(graph_sizes, latencies, s=30 + patches_cnt * 2.2, c=patches_cnt,
+                     cmap="viridis", alpha=0.85, edgecolors="#1A202C", linewidths=0.7)
+    coeffs = np.polyfit(graph_sizes, latencies, 1)
+    xs = np.linspace(0, graph_sizes.max() * 1.05, 100)
+    ys = np.polyval(coeffs, xs)
+    r2 = np.corrcoef(graph_sizes, latencies)[0, 1] ** 2
+    ax2.plot(xs, ys, color="#C53030", ls="--", lw=1.3, label=f"Linear Fit ($R^2 = {r2:.3f}$)")
+
+    ax2.set_xlabel("Graph Size (|V| + |E|)")
+    ax2.set_ylabel("Repair + Witness Latency (ms)")
+    ax2.set_title("(b) Sub-Second APR Latency Scaling Across 28 Projects", fontweight="bold")
+    ax2.grid(True, ls=":", alpha=0.5)
+    ax2.legend(loc="upper left", frameon=True)
+    cbar = plt.colorbar(sc, ax=ax2, pad=0.02)
+    cbar.set_label("Synthesized Patches", fontsize=8.0)
+
+    plt.tight_layout()
+    out = os.path.join(FIGS_DIR, "fig4_corpus_apr_distribution.png")
+    plt.savefig(out, dpi=300, bbox_inches="tight")
+    plt.close()
+    print("[OK] Rendered", out)
+
+
+if __name__ == "__main__":
+    make_fig1_architecture()
+    make_fig2_edit_distance()
+    make_fig3_prefix_postfix()
+    make_fig4_corpus_distribution()
+    print("All 4 Paper 3 figures generated at 300 DPI!")

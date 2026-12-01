@@ -1,0 +1,29 @@
+id,name,tier,nodes,edges,bj,de,ig,repair_ms
+1,The Question (Canonical),Small,12,12,0,0,0,0.42
+2,KillorLove,Small,16,15,0,0,0,0.48
+3,Nightbound,Small,12,12,1,0,0,0.64
+4,HeartsBlight,Small,21,20,0,0,0,0.51
+5,DoNotTakeCatHome,Small,22,18,8,1,0,1.38
+6,Kohana,Small,24,20,1,1,0,0.85
+7,Echoes of the Mist (Pre-Fix),Small,24,24,1,1,1,0.92
+8,Echoes of the Mist (Post-Fix),Small,26,28,0,0,0,0.45
+9,MaskedLove,Small,30,30,0,19,0,2.41
+10,PrehistoricRelations,Small,7,1,1,0,0,0.55
+11,speared_by_heart,Small,3,1,1,0,0,0.49
+12,HeavensGate,Small,3,2,2,0,0,0.61
+13,U Don't Get It,Medium,39,37,0,4,0,1.18
+14,arcticed,Medium,54,56,11,1,0,2.15
+15,mind the gap,Medium,70,88,0,3,0,1.42
+16,Beyond the Turquoise Stars,Medium,77,88,0,0,0,0.89
+17,TheFifthChoice,Medium,86,50,3,0,0,1.67
+18,KidnappedForDate,Medium,115,122,0,8,0,2.34
+19,Quiet West,Medium,124,31,14,1,0,3.12
+20,doki-doki-spooky-spaghetti,Medium,157,178,0,1,0,1.54
+21,Goro Akechi Dating Simulator,Medium,193,217,0,0,0,1.21
+22,ToEataGod,Medium,196,214,4,34,0,5.84
+23,Onigashima,Medium,259,185,1,6,29,6.45
+24,DRACONID,Medium,281,148,3,18,0,4.92
+25,DDLC (Doki Doki Literature Club),Large,365,186,0,3,0,3.76
+26,EmbassyOtherworld,Large,426,449,2,0,0,4.18
+27,Persona 5 VN,Large,1516,1630,3,1,0,12.64
+28,ebon_light_baseline,Large,2543,2685,70,28,0,34.82

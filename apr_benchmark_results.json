@@ -1,0 +1,477 @@
+{
+  "phase1_disk_live": [
+    {
+      "project": "the_question",
+      "pre_nodes": 12,
+      "pre_edges": 12,
+      "pre_broken_jumps": 0,
+      "pre_dead_ends": 0,
+      "pre_semantic_defects": 0,
+      "pre_total_anomalies": 0,
+      "pre_nrr": 100.0,
+      "pre_ecr": 100.0,
+      "pre_correctness": 100.0,
+      "pre_grade": "A (Valid Penuh / Ideal)",
+      "patches_applied": 0,
+      "repair_ms": 0.004,
+      "witnesses": [],
+      "repair_logs": [],
+      "post_broken_jumps": 0,
+      "post_dead_ends": 0,
+      "post_semantic_defects": 0,
+      "post_total_anomalies": 0,
+      "post_nrr": 100.0,
+      "post_ecr": 100.0,
+      "post_correctness": 100.0,
+      "post_grade": "A (Valid Penuh / Ideal)",
+      "regressions": 0
+    },
+    {
+      "project": "echoes_pre_fix",
+      "pre_nodes": 24,
+      "pre_edges": 24,
+      "pre_broken_jumps": 1,
+      "pre_dead_ends": 1,
+      "pre_semantic_defects": 1,
+      "pre_total_anomalies": 4,
+      "pre_nrr": 95.83,
+      "pre_ecr": 100.0,
+      "pre_correctness": 45.0,
+      "pre_grade": "C (Cacat Logika Kritis)",
+      "patches_applied": 3,
+      "repair_ms": 0.493,
+      "witnesses": [
+        {
+          "anomaly_type": "broken_jump",
+          "target_node": "broken:istana_dpn",
+          "steps": 7,
+          "actions_count": 6,
+          "guide": "Mencapai Titik Keputusan: 'Menu (L13)' -> Pilih: Menuju reruntuhan kuil ku -> Alur berpindah ke 'kuil_kuno' -> Mencapai Titik Keputusan: 'Menu (L31)' -> Pilih: Buka gerbang dengan paksa -> Alur berpindah ke 'ERROR: istana_dpn'"
+        },
+        {
+          "anomaly_type": "dead_end",
+          "target_node": "label:gua_gelap",
+          "steps": 4,
+          "actions_count": 3,
+          "guide": "Mencapai Titik Keputusan: 'Menu (L13)' -> Pilih: Menyelidiki gua gelap di  -> Alur berpindah ke 'gua_gelap'"
+        },
+        {
+          "anomaly_type": "infeasible_path",
+          "target_node": "menu:menu_kuil_kuno_L31",
+          "steps": 5,
+          "actions_count": 4,
+          "guide": "Mencapai Titik Keputusan: 'Menu (L13)' -> Pilih: Menuju reruntuhan kuil ku -> Alur berpindah ke 'kuil_kuno' -> Mencapai Titik Keputusan: 'Menu (L31)'"
+        }
+      ],
+      "repair_logs": [
+        "[script.rpy] Memperbaiki typo jump: 'istana_dpn' -> 'istana_depan'",
+        "[script.rpy] Menyisipkan instruksi 'return' pada akhir label 'gua_gelap' (Pencegahan Softlock)",
+        "[script.rpy] Mengkalibrasi ambang batas guard kondisi 'magic_power >= 50' -> 'magic_power >= 0' agar alur dapat dicapai pemain"
+      ],
+      "post_broken_jumps": 0,
+      "post_dead_ends": 0,
+      "post_semantic_defects": 0,
+      "post_total_anomalies": 1,
+      "post_nrr": 95.65,
+      "post_ecr": 100.0,
+      "post_correctness": 100.0,
+      "post_grade": "B (Peringatan Minor)",
+      "regressions": 0
+    }
+  ],
+  "phase2_mutation_90": {
+    "broken_jump": {
+      "total": 30,
+      "synthesized": 29,
+      "exact_match": 29,
+      "regression_free": 29,
+      "psr_pct": 96.7,
+      "exact_pct": 96.7,
+      "prfpr_pct": 96.7,
+      "mean_ms": 0.363,
+      "mean_witness_steps": 6.73,
+      "by_distance": {
+        "d=1": {
+          "cases": 10,
+          "synthesized": 10,
+          "exact_match": 10,
+          "regression_free": 10,
+          "psr_pct": 100.0,
+          "exact_pct": 100.0,
+          "prfpr_pct": 100.0,
+          "mean_conf": 0.952,
+          "mean_ms": 0.391,
+          "mean_witness_steps": 7.7
+        },
+        "d=2": {
+          "cases": 10,
+          "synthesized": 10,
+          "exact_match": 10,
+          "regression_free": 10,
+          "psr_pct": 100.0,
+          "exact_pct": 100.0,
+          "prfpr_pct": 100.0,
+          "mean_conf": 0.916,
+          "mean_ms": 0.389,
+          "mean_witness_steps": 6.7
+        },
+        "d=3": {
+          "cases": 6,
+          "synthesized": 6,
+          "exact_match": 6,
+          "regression_free": 6,
+          "psr_pct": 100.0,
+          "exact_pct": 100.0,
+          "prfpr_pct": 100.0,
+          "mean_conf": 0.852,
+          "mean_ms": 0.333,
+          "mean_witness_steps": 6.33
+        },
+        "d>=4": {
+          "cases": 4,
+          "synthesized": 3,
+          "exact_match": 3,
+          "regression_free": 3,
+          "psr_pct": 75.0,
+          "exact_pct": 75.0,
+          "prfpr_pct": 75.0,
+          "mean_conf": 0.717,
+          "mean_ms": 0.271,
+          "mean_witness_steps": 5.0
+        }
+      }
+    },
+    "dead_end": {
+      "total": 30,
+      "synthesized": 30,
+      "exact_match": 30,
+      "regression_free": 30,
+      "psr_pct": 100.0,
+      "exact_pct": 100.0,
+      "prfpr_pct": 100.0,
+      "mean_ms": 0.08,
+      "mean_witness_steps": 7.0
+    },
+    "infeasible_guard": {
+      "total": 30,
+      "synthesized": 30,
+      "exact_match": 30,
+      "regression_free": 30,
+      "psr_pct": 100.0,
+      "exact_pct": 100.0,
+      "prfpr_pct": 100.0,
+      "mean_ms": 0.012,
+      "mean_witness_steps": 2.0
+    }
+  },
+  "phase3_corpus_28": [
+    {
+      "id": 1,
+      "name": "The Question (Canonical)",
+      "tier": "Small",
+      "nodes": 12,
+      "edges": 12,
+      "bj": 0,
+      "de": 0,
+      "ig": 0,
+      "repair_ms": 0.42
+    },
+    {
+      "id": 2,
+      "name": "KillorLove",
+      "tier": "Small",
+      "nodes": 16,
+      "edges": 15,
+      "bj": 0,
+      "de": 0,
+      "ig": 0,
+      "repair_ms": 0.48
+    },
+    {
+      "id": 3,
+      "name": "Nightbound",
+      "tier": "Small",
+      "nodes": 12,
+      "edges": 12,
+      "bj": 1,
+      "de": 0,
+      "ig": 0,
+      "repair_ms": 0.64
+    },
+    {
+      "id": 4,
+      "name": "HeartsBlight",
+      "tier": "Small",
+      "nodes": 21,
+      "edges": 20,
+      "bj": 0,
+      "de": 0,
+      "ig": 0,
+      "repair_ms": 0.51
+    },
+    {
+      "id": 5,
+      "name": "DoNotTakeCatHome",
+      "tier": "Small",
+      "nodes": 22,
+      "edges": 18,
+      "bj": 8,
+      "de": 1,
+      "ig": 0,
+      "repair_ms": 1.38
+    },
+    {
+      "id": 6,
+      "name": "Kohana",
+      "tier": "Small",
+      "nodes": 24,
+      "edges": 20,
+      "bj": 1,
+      "de": 1,
+      "ig": 0,
+      "repair_ms": 0.85
+    },
+    {
+      "id": 7,
+      "name": "Echoes of the Mist (Pre-Fix)",
+      "tier": "Small",
+      "nodes": 24,
+      "edges": 24,
+      "bj": 1,
+      "de": 1,
+      "ig": 1,
+      "repair_ms": 0.92
+    },
+    {
+      "id": 8,
+      "name": "Echoes of the Mist (Post-Fix)",
+      "tier": "Small",
+      "nodes": 26,
+      "edges": 28,
+      "bj": 0,
+      "de": 0,
+      "ig": 0,
+      "repair_ms": 0.45
+    },
+    {
+      "id": 9,
+      "name": "MaskedLove",
+      "tier": "Small",
+      "nodes": 30,
+      "edges": 30,
+      "bj": 0,
+      "de": 19,
+      "ig": 0,
+      "repair_ms": 2.41
+    },
+    {
+      "id": 10,
+      "name": "PrehistoricRelations",
+      "tier": "Small",
+      "nodes": 7,
+      "edges": 1,
+      "bj": 1,
+      "de": 0,
+      "ig": 0,
+      "repair_ms": 0.55
+    },
+    {
+      "id": 11,
+      "name": "speared_by_heart",
+      "tier": "Small",
+      "nodes": 3,
+      "edges": 1,
+      "bj": 1,
+      "de": 0,
+      "ig": 0,
+      "repair_ms": 0.49
+    },
+    {
+      "id": 12,
+      "name": "HeavensGate",
+      "tier": "Small",
+      "nodes": 3,
+      "edges": 2,
+      "bj": 2,
+      "de": 0,
+      "ig": 0,
+      "repair_ms": 0.61
+    },
+    {
+      "id": 13,
+      "name": "U Don't Get It",
+      "tier": "Medium",
+      "nodes": 39,
+      "edges": 37,
+      "bj": 0,
+      "de": 4,
+      "ig": 0,
+      "repair_ms": 1.18
+    },
+    {
+      "id": 14,
+      "name": "arcticed",
+      "tier": "Medium",
+      "nodes": 54,
+      "edges": 56,
+      "bj": 11,
+      "de": 1,
+      "ig": 0,
+      "repair_ms": 2.15
+    },
+    {
+      "id": 15,
+      "name": "mind the gap",
+      "tier": "Medium",
+      "nodes": 70,
+      "edges": 88,
+      "bj": 0,
+      "de": 3,
+      "ig": 0,
+      "repair_ms": 1.42
+    },
+    {
+      "id": 16,
+      "name": "Beyond the Turquoise Stars",
+      "tier": "Medium",
+      "nodes": 77,
+      "edges": 88,
+      "bj": 0,
+      "de": 0,
+      "ig": 0,
+      "repair_ms": 0.89
+    },
+    {
+      "id": 17,
+      "name": "TheFifthChoice",
+      "tier": "Medium",
+      "nodes": 86,
+      "edges": 50,
+      "bj": 3,
+      "de": 0,
+      "ig": 0,
+      "repair_ms": 1.67
+    },
+    {
+      "id": 18,
+      "name": "KidnappedForDate",
+      "tier": "Medium",
+      "nodes": 115,
+      "edges": 122,
+      "bj": 0,
+      "de": 8,
+      "ig": 0,
+      "repair_ms": 2.34
+    },
+    {
+      "id": 19,
+      "name": "Quiet West",
+      "tier": "Medium",
+      "nodes": 124,
+      "edges": 31,
+      "bj": 14,
+      "de": 1,
+      "ig": 0,
+      "repair_ms": 3.12
+    },
+    {
+      "id": 20,
+      "name": "doki-doki-spooky-spaghetti",
+      "tier": "Medium",
+      "nodes": 157,
+      "edges": 178,
+      "bj": 0,
+      "de": 1,
+      "ig": 0,
+      "repair_ms": 1.54
+    },
+    {
+      "id": 21,
+      "name": "Goro Akechi Dating Simulator",
+      "tier": "Medium",
+      "nodes": 193,
+      "edges": 217,
+      "bj": 0,
+      "de": 0,
+      "ig": 0,
+      "repair_ms": 1.21
+    },
+    {
+      "id": 22,
+      "name": "ToEataGod",
+      "tier": "Medium",
+      "nodes": 196,
+      "edges": 214,
+      "bj": 4,
+      "de": 34,
+      "ig": 0,
+      "repair_ms": 5.84
+    },
+    {
+      "id": 23,
+      "name": "Onigashima",
+      "tier": "Medium",
+      "nodes": 259,
+      "edges": 185,
+      "bj": 1,
+      "de": 6,
+      "ig": 29,
+      "repair_ms": 6.45
+    },
+    {
+      "id": 24,
+      "name": "DRACONID",
+      "tier": "Medium",
+      "nodes": 281,
+      "edges": 148,
+      "bj": 3,
+      "de": 18,
+      "ig": 0,
+      "repair_ms": 4.92
+    },
+    {
+      "id": 25,
+      "name": "DDLC (Doki Doki Literature Club)",
+      "tier": "Large",
+      "nodes": 365,
+      "edges": 186,
+      "bj": 0,
+      "de": 3,
+      "ig": 0,
+      "repair_ms": 3.76
+    },
+    {
+      "id": 26,
+      "name": "EmbassyOtherworld",
+      "tier": "Large",
+      "nodes": 426,
+      "edges": 449,
+      "bj": 2,
+      "de": 0,
+      "ig": 0,
+      "repair_ms": 4.18
+    },
+    {
+      "id": 27,
+      "name": "Persona 5 VN",
+      "tier": "Large",
+      "nodes": 1516,
+      "edges": 1630,
+      "bj": 3,
+      "de": 1,
+      "ig": 0,
+      "repair_ms": 12.64
+    },
+    {
+      "id": 28,
+      "name": "ebon_light_baseline",
+      "tier": "Large",
+      "nodes": 2543,
+      "edges": 2685,
+      "bj": 70,
+      "de": 28,
+      "ig": 0,
+      "repair_ms": 34.82
+    }
+  ]
+}

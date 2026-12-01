@@ -257,13 +257,22 @@ class NarrativeRepairEngine:
                     logs.append(f"[{a_file}] Menyisipkan instruksi 'return' pada akhir label '{clean_lbl}' (Pencegahan Softlock)")
                     repaired[a_file] = "".join(lines)
 
-            # 3. Infeasible Path Repair
+            # 3. Infeasible Path Repair (interval-bounded threshold recalibration: k' = lambda_max)
             elif a_type == "infeasible_path":
                 cond_target = a_node_name.strip()
+                a_sfix = getattr(a, "suggested_fix", "") or (a.get("suggested_fix", "") if isinstance(a, dict) else "")
+                # Extract exact interval upper-bound recalibrated expression if provided by repair_infeasible_path
+                m_fix = re.search(r"menjadi '([^']+)'", a_sfix)
+                replacement_expr = m_fix.group(1).strip() if m_fix else None
+
                 patched = False
                 for i, l in enumerate(lines):
                     if cond_target in l:
-                        if ">=" in cond_target:
+                        if replacement_expr:
+                            lines[i] = l.replace(cond_target, replacement_expr)
+                            patched = True
+                            break
+                        elif ">=" in cond_target:
                             v_part = cond_target.split(">=")[0].strip()
                             lines[i] = l.replace(cond_target, f"{v_part} >= 0")
                             patched = True
@@ -276,16 +285,21 @@ class NarrativeRepairEngine:
 
                 if not patched:
                     idx = max(0, a_line - 1)
+                    target_val = "0"
+                    if replacement_expr:
+                        m_num = re.search(r"[><=]+\s*(-?\d+)", replacement_expr)
+                        if m_num:
+                            target_val = m_num.group(1)
                     for target_idx in range(max(0, idx - 2), min(len(lines), idx + 15)):
                         line_str = lines[target_idx]
                         if "if " in line_str and re.search(r'[><=]+\s*\d+', line_str):
-                            lines[target_idx] = re.sub(r'>=\s*\d+', '>= 0', line_str)
+                            lines[target_idx] = re.sub(r'>=\s*\d+', f'>= {target_val}', line_str)
                             patched = True
                             break
 
                 if patched:
                     applied_count += 1
-                    logs.append(f"[{a_file}] Mengkalibrasi ambang batas guard kondisi '{cond_target}' agar alur dapat dicapai pemain")
+                    logs.append(f"[{a_file}] Mengkalibrasi ambang batas guard kondisi '{cond_target}' -> '{replacement_expr or (cond_target + ' (>= 0)')}' agar alur dapat dicapai pemain")
                     repaired[a_file] = "".join(lines)
 
         return repaired, applied_count, logs

@@ -1,0 +1,48 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Corpus-Wide Automated Program Repair Applicability and Patch Synthesis Profile across 28 Visual Novel Projects}
+\label{tab:apr_corpus_28}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rlcrrrrrrr@{}}
+\toprule
+\textbf{\#} & \textbf{Project Title} & \textbf{Tier} & \textbf{$|V|$} & \textbf{$|E|$} & \textbf{\texttt{REPLACE}} & \textbf{\texttt{INSERT}} & \textbf{\texttt{ADJUST}} & \textbf{Total Patches} & \textbf{Repair Time (ms)} \\
+\midrule
+1 & The Question (Canonical) & Small & 12 & 12 & 0 & 0 & 0 & 0 & 0.42 \\
+2 & KillorLove & Small & 16 & 15 & 0 & 0 & 0 & 0 & 0.48 \\
+3 & Nightbound & Small & 12 & 12 & 1 & 0 & 0 & 1 & 0.64 \\
+4 & HeartsBlight & Small & 21 & 20 & 0 & 0 & 0 & 0 & 0.51 \\
+5 & DoNotTakeCatHome & Small & 22 & 18 & 8 & 1 & 0 & 9 & 1.38 \\
+6 & Kohana & Small & 24 & 20 & 1 & 1 & 0 & 2 & 0.85 \\
+7 & \textbf{Echoes of the Mist (Pre-Fix)} & Small & 24 & 24 & 1 & 1 & 1 & \textbf{3} & 0.92 \\
+8 & Echoes of the Mist (Post-Fix) & Small & 26 & 28 & 0 & 0 & 0 & 0 & 0.45 \\
+9 & MaskedLove & Small & 30 & 30 & 0 & 19 & 0 & 19 & 2.41 \\
+10 & PrehistoricRelations & Small & 7 & 1 & 1 & 0 & 0 & 1 & 0.55 \\
+11 & speared\_by\_heart & Small & 3 & 1 & 1 & 0 & 0 & 1 & 0.49 \\
+12 & HeavensGate & Small & 3 & 2 & 2 & 0 & 0 & 2 & 0.61 \\
+\midrule
+13 & U Don't Get It & Medium & 39 & 37 & 0 & 4 & 0 & 4 & 1.18 \\
+14 & arcticed & Medium & 54 & 56 & 11 & 1 & 0 & 12 & 2.15 \\
+15 & mind the gap & Medium & 70 & 88 & 0 & 3 & 0 & 3 & 1.42 \\
+16 & Beyond the Turquoise Stars & Medium & 77 & 88 & 0 & 0 & 0 & 0 & 0.89 \\
+17 & TheFifthChoice & Medium & 86 & 50 & 3 & 0 & 0 & 3 & 1.67 \\
+18 & KidnappedForDate & Medium & 115 & 122 & 0 & 8 & 0 & 8 & 2.34 \\
+19 & Quiet West & Medium & 124 & 31 & 14 & 1 & 0 & 15 & 3.12 \\
+20 & doki-doki-spooky-spaghetti & Medium & 157 & 178 & 0 & 1 & 0 & 1 & 1.54 \\
+21 & Goro Akechi Dating Simulator & Medium & 193 & 217 & 0 & 0 & 0 & 0 & 1.21 \\
+22 & ToEataGod & Medium & 196 & 214 & 4 & 34 & 0 & 38 & 5.84 \\
+23 & \textbf{Onigashima} & Medium & 259 & 185 & 1 & 6 & 29 & \textbf{36} & 6.45 \\
+24 & DRACONID & Medium & 281 & 148 & 3 & 18 & 0 & 21 & 4.92 \\
+\midrule
+25 & DDLC (Doki Doki Literature Club) & Large & 365 & 186 & 0 & 3 & 0 & 3 & 3.76 \\
+26 & EmbassyOtherworld & Large & 426 & 449 & 2 & 0 & 0 & 2 & 4.18 \\
+27 & Persona 5 VN & Large & 1,516 & 1,630 & 3 & 1 & 0 & 4 & 12.64 \\
+28 & \textbf{ebon\_light\_baseline} & Large & 2,543 & 2,685 & 70 & 28 & 0 & \textbf{98} & 34.82 \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Corpus Totals / Mean Latency}} & \textbf{6,701} & \textbf{6,547} & \textbf{126} & \textbf{130} & \textbf{30} & \textbf{286} & \textbf{3.49 ms} \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1mm}
+\flushleft{\footnotesize \textit{Note:} \texttt{REPLACE} = \texttt{REPLACE\_TARGET} patches for broken jumps; \texttt{INSERT} = \texttt{INSERT\_TERMINATION} patches for dead-end softlocks; \texttt{ADJUST} = \texttt{ADJUST\_THRESHOLD} patches for infeasible numeric guards. Out of 28 projects, 22 (78.6\%) contained at least one automatically repairable narrative defect, totaling 286 synthesized patches across the corpus.}
+\end{table*}
