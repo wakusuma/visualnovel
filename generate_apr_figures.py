@@ -35,84 +35,94 @@ plt.rcParams.update({
 
 def make_fig1_architecture():
     """Fig 1: End-to-End Direct APR & Witness Path Generation Pipeline (Generate-and-Validate Loop)."""
-    fig, ax = plt.subplots(figsize=(11.0, 4.4))
-    ax.set_xlim(0, 11.0)
-    ax.set_ylim(0, 4.4)
+    fig, ax = plt.subplots(figsize=(11.2, 5.1))
+    ax.set_xlim(0, 11.2)
+    ax.set_ylim(0, 5.1)
     ax.axis("off")
 
     def draw_box(x, y, w, h, title, body, fc, ec, title_color="#1A365D"):
         rect = patches.FancyBboxPatch(
             (x, y), w, h,
-            boxstyle="round,pad=0.08,rounding_size=0.12",
-            facecolor=fc, edgecolor=ec, linewidth=1.4
+            boxstyle="round,pad=0.06,rounding_size=0.12",
+            facecolor=fc, edgecolor=ec, linewidth=1.5, zorder=2
         )
         ax.add_patch(rect)
-        ax.text(x + w / 2, y + h - 0.25, title, ha="center", va="top",
-                fontsize=9.0, fontweight="bold", color=title_color)
-        ax.text(x + w / 2, y + h / 2 - 0.16, body, ha="center", va="center",
-                fontsize=7.8, color="#2D3748", linespacing=1.28)
+        ax.text(x + w / 2, y + h - 0.16, title, ha="center", va="top",
+                fontsize=9.2, fontweight="bold", color=title_color, zorder=3)
+        ax.text(x + w / 2, y + h / 2 - 0.18, body, ha="center", va="center",
+                fontsize=8.0, color="#2D3748", linespacing=1.32, zorder=3)
 
-    def arrow(x1, y1, x2, y2, label="", color="#2B6CB0", rad=0.0):
+    def arrow(x1, y1, x2, y2, color="#2B6CB0", lw=1.5):
         ax.annotate(
             "", xy=(x2, y2), xytext=(x1, y1),
-            arrowprops=dict(arrowstyle="-|>,head_width=0.22,head_length=0.32",
-                            color=color, lw=1.4, connectionstyle=f"arc3,rad={rad}")
+            arrowprops=dict(arrowstyle="-|>,head_width=0.22,head_length=0.34",
+                            color=color, lw=lw),
+            zorder=4
         )
-        if label:
-            mx, my = (x1 + x2) / 2, (y1 + y2) / 2
-            ax.text(mx, my + 0.15, label, ha="center", va="bottom", fontsize=7.5,
-                    color=color, fontweight="bold")
 
-    # Stage 1
-    draw_box(0.2, 2.35, 1.9, 1.6, "1. DSL Script\nIngestion",
+    # Top row boxes: aligned cleanly at y=2.15, h=1.55 (top edge = 3.70, bottom edge = 2.15)
+    draw_box(0.20, 2.15, 1.90, 1.55, "1. DSL Script\nIngestion",
              "Raw .rpy / .rpyc\nAST extraction\nLabel & guard table",
              "#EBF8FF", "#3182CE")
 
-    # Stage 2
-    draw_box(2.55, 2.35, 2.05, 1.6, "2. Fault Localization\n& State Bounds",
+    draw_box(2.55, 2.15, 2.10, 1.55, "2. Fault Localization\n& State Bounds",
              "GNSA Graph G=(V,E)\nTopological BFS/DFS\nInterval lattice I(v)",
              "#EDF2F7", "#4A5568")
 
-    # Stage 3A: Patch Synthesis
-    draw_box(5.1, 2.55, 2.5, 1.65, "3A. Multi-Strategy\nPatch Synthesis",
+    draw_box(5.15, 2.15, 2.55, 1.55, "3A. Multi-Strategy\nPatch Synthesis",
              "REPLACE_TARGET (Fuzzy >= 0.45)\nINSERT_TERMINATION (return)\nADJUST_THRESHOLD (k -> max)",
              "#F0FFF4", "#2F855A", "#22543D")
 
-    # Stage 3B: Witness Path
-    draw_box(5.1, 0.35, 2.5, 1.55, "3B. Minimal Witness\nPath Generator",
-             "BFS shortest path from q0\nChoice breadcrumb trace\nQA reproduction guide",
-             "#FFFFF0", "#B7791F", "#744210")
-
-    # Stage 4: Validation Loop
-    draw_box(8.15, 2.35, 2.6, 1.6, "4. Generate-and-Validate\nRegression Check",
+    draw_box(8.25, 2.15, 2.70, 1.55, "4. Generate-and-Validate\nRegression Check",
              "Apply unified diff in memory\nRe-parse & re-verify GNSA\nAccept iff regressions = 0",
              "#FAF5FF", "#6B46C1", "#44337A")
 
-    # Output box
-    draw_box(8.15, 0.35, 2.6, 1.3, "5. Verified Artifacts",
+    # Bottom row boxes: aligned cleanly at y=0.25, h=1.30 (top edge = 1.55)
+    draw_box(5.15, 0.25, 2.55, 1.30, "3B. Minimal Witness\nPath Generator",
+             "BFS shortest path from q0\nChoice breadcrumb trace\nQA reproduction guide",
+             "#FFFFF0", "#B7791F", "#744210")
+
+    draw_box(8.25, 0.25, 2.70, 1.30, "5. Verified Artifacts",
              "Unified diff patch (.patch)\nQA Witness Breadcrumb\nDelta Quality Report",
              "#E6FFFA", "#2C7A7B", "#234E52")
 
-    # Arrows
-    arrow(2.18, 3.15, 2.47, 3.15)
-    arrow(4.68, 3.35, 5.02, 3.35)
-    arrow(4.68, 2.65, 5.02, 1.30, color="#B7791F")
-    arrow(7.68, 3.35, 8.07, 3.35, color="#2F855A")
-    arrow(9.45, 2.27, 9.45, 1.73, label="Verified", color="#2C7A7B")
-    arrow(7.68, 1.00, 8.07, 1.00, color="#B7791F")
+    # Forward horizontal arrows (top row)
+    arrow(2.16, 2.92, 2.49, 2.92, color="#2B6CB0")
+    arrow(4.71, 2.92, 5.09, 2.92, color="#2B6CB0")
+    arrow(7.76, 2.92, 8.19, 2.92, color="#2F855A")
 
-    # Feedback loop arrow (Reject if regression > 0)
+    # Orthogonal arrow from Box 2 bottom center -> Box 3B left center
+    ax.plot([3.60, 3.60], [2.09, 0.90], color="#B7791F", lw=1.5, zorder=4)
+    arrow(3.60, 0.90, 5.09, 0.90, color="#B7791F")
+    ax.text(4.35, 1.02, "Anomaly node", ha="center", va="bottom",
+            fontsize=7.6, color="#975A16", fontweight="bold")
+
+    # Forward arrow from Box 3B right -> Box 5 left
+    arrow(7.76, 0.90, 8.19, 0.90, color="#B7791F")
+
+    # Vertical arrow from Box 4 bottom center -> Box 5 top center (with clean side label)
+    arrow(9.60, 2.09, 9.60, 1.61, color="#2C7A7B")
+    ax.text(9.72, 1.85, "Verified\n(regressions = 0)", ha="left", va="center",
+            fontsize=7.6, color="#234E52", fontweight="bold")
+
+    # Orthogonal red dashed rollback/reject loop cleanly routed ABOVE the top row
+    # Origin: top center of Box 4 (9.60, 3.76) -> up to y=4.42 -> left to Box 2 top center (3.60, 4.42) -> down into Box 2 (3.60, 3.76)
+    top_y = 4.42
+    ax.plot([9.60, 9.60], [3.76, top_y], color="#C53030", lw=1.5, ls="--", zorder=4)
+    ax.plot([9.60, 3.60], [top_y, top_y], color="#C53030", lw=1.5, ls="--", zorder=4)
     ax.annotate(
-        "", xy=(3.55, 2.27), xytext=(8.85, 2.27),
-        arrowprops=dict(arrowstyle="-|>,head_width=0.2,head_length=0.3",
-                        color="#C53030", lw=1.2, ls="--", connectionstyle="arc3,rad=0.22")
+        "", xy=(3.60, 3.76), xytext=(3.60, top_y),
+        arrowprops=dict(arrowstyle="-|>,head_width=0.22,head_length=0.34",
+                        color="#C53030", lw=1.5, ls="--"),
+        zorder=4
     )
-    ax.text(4.0, 0.85, "Reject patch if\nregression > 0", ha="center", va="center",
-            fontsize=7.6, color="#C53030", fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.25", fc="#FFF5F5", ec="#FEB2B2", lw=0.9))
+    ax.text(6.60, top_y, "Reject & Rollback Patch (if regressions > 0)",
+            ha="center", va="center", fontsize=8.0, color="#9B2C2C", fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.30", fc="#FFF5F5", ec="#C53030", lw=1.1),
+            zorder=5)
 
-    ax.set_title("Direct Automated Program Repair (APR) and Witness Path Generation Architecture",
-                 fontsize=11.5, fontweight="bold", color="#1A202C", pad=6)
+    ax.text(5.60, 4.92, "Direct Automated Program Repair (APR) and Witness Path Generation Architecture",
+            ha="center", va="center", fontsize=11.5, fontweight="bold", color="#1A202C")
     plt.tight_layout()
     out = os.path.join(FIGS_DIR, "fig1_apr_architecture.png")
     plt.savefig(out, dpi=300, bbox_inches="tight")
