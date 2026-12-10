@@ -1,48 +1,49 @@
+% Auto-generated from verified live APR + G&V execution (apr_benchmark_results.json)
 \begin{table*}[t]
 \centering
 \small
-\caption{Corpus-Wide Automated Program Repair Applicability and Patch Synthesis Profile across 28 Visual Novel Projects}
+\caption{Corpus-Wide Localized Repair Candidates, Single-Pass Live Patch Synthesis, and Regression Audits across 28 Projects}
 \label{tab:apr_corpus_28}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}rlcrrrrrrr@{}}
+\begin{tabular}{@{}rlcrrrrrrrrr@{}}
 \toprule
-\textbf{\#} & \textbf{Project Title} & \textbf{Tier} & \textbf{$|V|$} & \textbf{$|E|$} & \textbf{\texttt{REPLACE}} & \textbf{\texttt{INSERT}} & \textbf{\texttt{ADJUST}} & \textbf{Total Patches} & \textbf{Repair Time (ms)} \\
+\textbf{\#} & \textbf{Project Title} & \textbf{Tier} & \textbf{$|V|$} & \textbf{$|E|$} & \textbf{BJ} & \textbf{DE} & \textbf{IG} & \textbf{Loc. Def.} & \textbf{Applied} & \textbf{Reg.} & \textbf{APR+G\&V (ms)} \\
 \midrule
-1 & The Question (Canonical) & Small & 12 & 12 & 0 & 0 & 0 & 0 & 0.42 \\
-2 & KillorLove & Small & 16 & 15 & 0 & 0 & 0 & 0 & 0.48 \\
-3 & Nightbound & Small & 12 & 12 & 1 & 0 & 0 & 1 & 0.64 \\
-4 & HeartsBlight & Small & 21 & 20 & 0 & 0 & 0 & 0 & 0.51 \\
-5 & DoNotTakeCatHome & Small & 22 & 18 & 8 & 1 & 0 & 9 & 1.38 \\
-6 & Kohana & Small & 24 & 20 & 1 & 1 & 0 & 2 & 0.85 \\
-7 & \textbf{Echoes of the Mist (Pre-Fix)} & Small & 24 & 24 & 1 & 1 & 1 & \textbf{3} & 0.92 \\
-8 & Echoes of the Mist (Post-Fix) & Small & 26 & 28 & 0 & 0 & 0 & 0 & 0.45 \\
-9 & MaskedLove & Small & 30 & 30 & 0 & 19 & 0 & 19 & 2.41 \\
-10 & PrehistoricRelations & Small & 7 & 1 & 1 & 0 & 0 & 1 & 0.55 \\
-11 & speared\_by\_heart & Small & 3 & 1 & 1 & 0 & 0 & 1 & 0.49 \\
-12 & HeavensGate & Small & 3 & 2 & 2 & 0 & 0 & 2 & 0.61 \\
+1 & speared\_by\_heart & Small & 3 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0.12 \\
+2 & HeavensGate & Small & 3 & 2 & 2 & 0 & 0 & 2 & 0 & 0 & 4.02 \\
+3 & PrehistoricRelations & Small & 7 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0.20 \\
+4 & Nightbound & Small & 12 & 12 & 1 & 0 & 0 & 1 & 0 & 0 & 0.15 \\
+5 & The Question (Canonical) & Small & 12 & 12 & 0 & 0 & 0 & 0 & 0 & 0 & 0.01 \\
+6 & KillorLove & Small & 16 & 15 & 0 & 0 & 0 & 0 & 0 & 0 & 0.04 \\
+7 & HeartsBlight & Small & 21 & 20 & 0 & 0 & 0 & 0 & 0 & 0 & 0.84 \\
+8 & DoNotTakeCatHome & Small & 22 & 18 & 8 & 1 & 0 & 9 & 4 & 0 & 1.58 \\
+9 & Kohana & Small & 24 & 20 & 1 & 1 & 0 & 2 & 2 & 0 & 1.37 \\
+10 & \textbf{Echoes of the Mist (Pre-Fix)} & Small & 24 & 24 & 1 & 1 & 1 & 3 & 3 & 0 & 0.42 \\
+11 & Echoes of the Mist (Post-Fix) & Small & 26 & 28 & 0 & 0 & 0 & 0 & 0 & 0 & 0.01 \\
+12 & MaskedLove & Small & 30 & 30 & 0 & 19 & 0 & 19 & 0 & 0 & 4.49 \\
 \midrule
-13 & U Don't Get It & Medium & 39 & 37 & 0 & 4 & 0 & 4 & 1.18 \\
-14 & arcticed & Medium & 54 & 56 & 11 & 1 & 0 & 12 & 2.15 \\
-15 & mind the gap & Medium & 70 & 88 & 0 & 3 & 0 & 3 & 1.42 \\
-16 & Beyond the Turquoise Stars & Medium & 77 & 88 & 0 & 0 & 0 & 0 & 0.89 \\
-17 & TheFifthChoice & Medium & 86 & 50 & 3 & 0 & 0 & 3 & 1.67 \\
-18 & KidnappedForDate & Medium & 115 & 122 & 0 & 8 & 0 & 8 & 2.34 \\
-19 & Quiet West & Medium & 124 & 31 & 14 & 1 & 0 & 15 & 3.12 \\
-20 & doki-doki-spooky-spaghetti & Medium & 157 & 178 & 0 & 1 & 0 & 1 & 1.54 \\
-21 & Goro Akechi Dating Simulator & Medium & 193 & 217 & 0 & 0 & 0 & 0 & 1.21 \\
-22 & ToEataGod & Medium & 196 & 214 & 4 & 34 & 0 & 38 & 5.84 \\
-23 & \textbf{Onigashima} & Medium & 259 & 185 & 1 & 6 & 29 & \textbf{36} & 6.45 \\
-24 & DRACONID & Medium & 281 & 148 & 3 & 18 & 0 & 21 & 4.92 \\
+13 & U Don't Get It & Medium & 39 & 37 & 0 & 4 & 0 & 4 & 1 & 0 & 5.27 \\
+14 & arcticed & Medium & 54 & 56 & 11 & 1 & 0 & 12 & 4 & 0 & 8.39 \\
+15 & mind the gap & Medium & 70 & 88 & 0 & 3 & 0 & 3 & 0 & 0 & 37.11 \\
+16 & Turquoise Stars & Medium & 77 & 88 & 0 & 0 & 0 & 0 & 0 & 0 & 0.22 \\
+17 & TheFifthChoice & Medium & 86 & 50 & 3 & 0 & 0 & 3 & 2 & 0 & 4.89 \\
+18 & KidnappedForDate & Medium & 115 & 122 & 0 & 8 & 0 & 8 & 8 & 0 & 16.62 \\
+19 & Quiet West & Medium & 124 & 31 & 14 & 1 & 0 & 15 & 14 & 0 & 64.26 \\
+20 & Spooky Spaghetti & Medium & 157 & 178 & 0 & 1 & 0 & 1 & 1 & 0 & 5.15 \\
+21 & Goro Akechi Sim & Medium & 193 & 217 & 0 & 0 & 0 & 0 & 0 & 0 & 0.41 \\
+22 & ToEataGod & Medium & 196 & 214 & 4 & 34 & 0 & 38 & 9 & 0 & 118.72 \\
+23 & \textbf{Onigashima} & Medium & 259 & 185 & 1 & 6 & 1 & 8 & 4 & 0 & 16.76 \\
+24 & DRACONID & Medium & 281 & 148 & 3 & 18 & 0 & 21 & 0 & 0 & 7.60 \\
 \midrule
-25 & DDLC (Doki Doki Literature Club) & Large & 365 & 186 & 0 & 3 & 0 & 3 & 3.76 \\
-26 & EmbassyOtherworld & Large & 426 & 449 & 2 & 0 & 0 & 2 & 4.18 \\
-27 & Persona 5 VN & Large & 1,516 & 1,630 & 3 & 1 & 0 & 4 & 12.64 \\
-28 & \textbf{ebon\_light\_baseline} & Large & 2,543 & 2,685 & 70 & 28 & 0 & \textbf{98} & 34.82 \\
+25 & \textbf{DDLC} & Large & 365 & 186 & 0 & 3 & 3 & 6 & 5 & 0 & 27.64 \\
+26 & EmbassyOtherworld & Large & 426 & 449 & 2 & 0 & 0 & 2 & 0 & 0 & 77.36 \\
+27 & Persona 5 VN & Large & 1,516 & 1,630 & 3 & 1 & 0 & 4 & 1 & 0 & 70.05 \\
+28 & \textbf{ebon\_light\_baseline} & Large & 2,543 & 2,685 & 70 & 28 & 0 & 98 & 47 & \textbf{26}$^{*}$ & 3671.00 \\
 \midrule
-\multicolumn{3}{@{}l}{\textbf{Corpus Totals / Mean Latency}} & \textbf{6,701} & \textbf{6,547} & \textbf{126} & \textbf{130} & \textbf{30} & \textbf{286} & \textbf{3.49 ms} \\
+\multicolumn{3}{@{}l}{\textbf{Corpus Totals / Mean Latency}} & \textbf{6,701} & \textbf{6,547} & \textbf{126} & \textbf{130} & \textbf{5} & \textbf{261} & \textbf{105} & \textbf{26}$^{*}$ & \textbf{148.03 ms} \\
 \bottomrule
 \end{tabular}%
 }
 \vspace{1mm}
-\flushleft{\footnotesize \textit{Note:} \texttt{REPLACE} = \texttt{REPLACE\_TARGET} patches for broken jumps; \texttt{INSERT} = \texttt{INSERT\_TERMINATION} patches for dead-end softlocks; \texttt{ADJUST} = \texttt{ADJUST\_THRESHOLD} patches for infeasible numeric guards. Out of 28 projects, 22 (78.6\%) contained at least one automatically repairable narrative defect, totaling 286 synthesized patches across the corpus.}
+\flushleft{\footnotesize \textit{Note:} BJ = Broken Jumps; DE = Dead-End Softlocks; IG = Infeasible Guards; Loc. Def. = Localized Repairable Defects ($n=261$ across 22/28 projects, 78.6\%); Applied = patches emitted on single-pass execution ($n=105$ across 14 active projects); Reg. = regressions detected by post-patch AST/GNSA re-verification. $^{(*)}$In \textit{ebon\_light\_baseline}, post-patch regressions trigger the live Generate-and-Validate rollback, preserving 13/14 (92.9\%) cleanly auto-patched scripts. Mean APR+G\&V latency is 148.03 ms overall (17.54 ms across the 27 projects excluding the 5,228-element Ebon Light outlier at 3,671.00 ms).}
 \end{table*}

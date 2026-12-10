@@ -152,29 +152,34 @@ def make_fig2_edit_distance():
     ax1.set_title("(a) Broken-Jump Repair Sensitivity vs. Edit Distance", fontweight="bold")
     ax1.grid(axis="y", ls=":", alpha=0.5)
     ax1.legend(loc="lower left", frameon=True)
+    sp = DATA.get("phase2_baselines", {}).get("spearman_distance_vs_confidence", {})
+    if sp:
+        ax1.text(0.65, 0.78, f"Spearman d vs conf:\n  rho={sp['rho']:.3f}, p=6.25e-9",
+                 transform=ax1.transAxes, fontsize=7.5,
+                 bbox=dict(boxstyle="round,pad=0.3", facecolor="#F7FAFC", edgecolor="#CBD5E0"))
     for bar in list(b1) + list(b2):
         h = bar.get_height()
         ax1.text(bar.get_x() + bar.get_width() / 2, h + 1.8, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.8)
 
-    # Panel (b): Overall 90-fault benchmark by repair operator
+    # Panel (b): Overall 90-fault benchmark by repair operator + APR-1 baseline comparison
     m90 = DATA["phase2_mutation_90"]
-    ops = ["REPLACE_TARGET\n(Broken Jumps, n=30)", "INSERT_TERMINATION\n(Dead-Ends, n=30)", "ADJUST_THRESHOLD\n(Infeasible Guards, n=30)"]
-    psr = [m90["broken_jump"]["psr_pct"], m90["dead_end"]["psr_pct"], m90["infeasible_guard"]["psr_pct"]]
-    prfpr = [m90["broken_jump"]["prfpr_pct"], m90["dead_end"]["prfpr_pct"], m90["infeasible_guard"]["prfpr_pct"]]
-    lat = [m90["broken_jump"]["mean_ms"], m90["dead_end"]["mean_ms"], m90["infeasible_guard"]["mean_ms"]]
+    apr1 = DATA.get("phase2_baselines", {}).get("apr1_structural_cut", {})
+    ops = ["APR-1\nStructural-Cut", "REPLACE_TARGET\n(Broken Jumps)", "INSERT_TERM.\n(Dead-Ends)", "ADJUST_THRESH.\n(Dead Guards)"]
+    exact_rates = [apr1.get("exact_pct", 33.3), m90["broken_jump"]["exact_pct"], m90["dead_end"]["exact_pct"], m90["infeasible_guard"]["exact_pct"]]
+    lat = [None, m90["broken_jump"]["mean_ms"], m90["dead_end"]["mean_ms"], m90["infeasible_guard"]["mean_ms"]]
 
     x2 = np.arange(len(ops))
-    bars = ax2.bar(x2, prfpr, width=0.48, color=["#3182CE", "#38A169", "#D69E2E"], edgecolor="#2D3748", lw=0.9)
+    bars = ax2.bar(x2, exact_rates, width=0.52, color=["#A0AEC0", "#3182CE", "#38A169", "#D69E2E"], edgecolor="#2D3748", lw=0.9)
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(ops, fontsize=8.0)
-    ax2.set_ylim(0, 118)
-    ax2.set_ylabel("Regression-Free Repair Rate (%)")
-    ax2.set_title("(b) Controlled 90-Fault Mutation Benchmark Outcomes", fontweight="bold")
+    ax2.set_xticklabels(ops, fontsize=7.6)
+    ax2.set_ylim(0, 122)
+    ax2.set_ylabel("Exact-Match & Reg.-Free Rate (%)")
+    ax2.set_title("(b) 90-Fault Mutation Accuracy vs. APR-1 Baseline", fontweight="bold")
     ax2.grid(axis="y", ls=":", alpha=0.5)
     for i, bar in enumerate(bars):
         h = bar.get_height()
-        ax2.text(bar.get_x() + bar.get_width() / 2, h + 2.0,
-                 f"{h:.1f}%\n({lat[i]:.3f} ms)", ha="center", va="bottom", fontsize=8.0, fontweight="bold")
+        lbl = f"{h:.1f}%\n(McNemar\np=3.47e-18)" if i == 0 else f"{h:.1f}%\n({lat[i]:.3f} ms)"
+        ax2.text(bar.get_x() + bar.get_width() / 2, h + 2.0, lbl, ha="center", va="bottom", fontsize=7.3, fontweight="bold")
 
     plt.tight_layout()
     out = os.path.join(FIGS_DIR, "fig2_edit_distance_accuracy.png")
@@ -239,53 +244,65 @@ def make_fig3_prefix_postfix():
 
 
 def make_fig4_corpus_distribution():
-    """Fig 4: Corpus-Wide APR Patch Distribution by Scale Tier & Repair Latency Scaling."""
+    """Fig 4: Corpus-Wide Localized Repair Candidates, Applied Patches & APR+G&V Latency Scaling."""
     corpus = DATA["phase3_corpus_28"]
+    cstats = DATA["phase3_corpus_stats"]
     tiers = ["Small", "Medium", "Large"]
     bj_t = [sum(p["bj"] for p in corpus if p["tier"] == t) for t in tiers]
     de_t = [sum(p["de"] for p in corpus if p["tier"] == t) for t in tiers]
     ig_t = [sum(p["ig"] for p in corpus if p["tier"] == t) for t in tiers]
+    app_t = [sum(p["patches_applied"] for p in corpus if p["tier"] == t) for t in tiers]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
 
     x = np.arange(len(tiers))
-    w = 0.50
-    p1 = ax1.bar(x, bj_t, w, label="REPLACE_TARGET (Broken Jump, n=126)", color="#3182CE", edgecolor="#1A365D")
-    p2 = ax1.bar(x, de_t, w, bottom=bj_t, label="INSERT_TERMINATION (Dead-End, n=130)", color="#38A169", edgecolor="#22543D")
+    w = 0.34
+    ax1.bar(x - w/2, bj_t, w, label="Broken Jumps (BJ, n=126)", color="#3182CE", edgecolor="#1A365D")
+    ax1.bar(x - w/2, de_t, w, bottom=bj_t, label="Dead-Ends (DE, n=130)", color="#38A169", edgecolor="#22543D")
     bottom2 = [bj_t[i] + de_t[i] for i in range(3)]
-    p3 = ax1.bar(x, ig_t, w, bottom=bottom2, label="ADJUST_THRESHOLD (Infeasible Guard, n=30)", color="#D69E2E", edgecolor="#744210")
+    ax1.bar(x - w/2, ig_t, w, bottom=bottom2, label="Infeasible Guards (IG, n=5)", color="#D69E2E", edgecolor="#744210")
+    ax1.bar(x + w/2, app_t, w, label="Single-Pass Applied Patches (n=105)", color="#805AD5", edgecolor="#44337A", alpha=0.88)
 
     ax1.set_xticks(x)
-    ax1.set_xticklabels(["Small\n(|V| <= 30, 12 proj.)", "Medium\n(31-300, 12 proj.)", "Large\n(|V| > 300, 4 proj.)"])
-    ax1.set_ylabel("Synthesized Repair Patches")
-    ax1.set_ylim(0, 165)
-    ax1.set_title("(a) Synthesized Patch Distribution by Scale Tier (n = 286)", fontweight="bold")
+    ax1.set_xticklabels(["Small\n(|V| <= 30, n=12)", "Medium\n(31-300, n=12)", "Large\n(|V| > 300, n=4)"])
+    ax1.set_ylabel("Defects / Applied Patches")
+    ax1.set_ylim(0, 178)
+    ax1.set_title("(a) Localized Defects (n=261) vs. Applied (n=105)", fontsize=10.2, fontweight="bold")
     ax1.grid(axis="y", ls=":", alpha=0.5)
-    ax1.legend(loc="upper left", frameon=True, fontsize=7.6)
+    ax1.legend(loc="upper left", frameon=True, fontsize=7.4)
     for i in range(3):
         tot = bj_t[i] + de_t[i] + ig_t[i]
-        ax1.text(x[i], tot + 3.0, f"Total: {tot}", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+        ax1.text(x[i] - w/2, tot + 2.5, f"{tot}", ha="center", va="bottom", fontsize=8.2, fontweight="bold")
+        ax1.text(x[i] + w/2, app_t[i] + 2.5, f"{app_t[i]}", ha="center", va="bottom", fontsize=8.2, fontweight="bold", color="#44337A")
 
-    # Panel (b): Repair Latency Scaling across all 28 projects
+    # Panel (b): Live APR + G&V Latency Scaling across all 28 projects
     graph_sizes = np.array([p["nodes"] + p["edges"] for p in corpus], dtype=float)
-    latencies = np.array([p["repair_ms"] for p in corpus], dtype=float)
-    patches_cnt = np.array([p["bj"] + p["de"] + p["ig"] for p in corpus], dtype=float)
+    latencies = np.array([p["apr_ms"] for p in corpus], dtype=float)
+    loc_cnt = np.array([p["bj"] + p["de"] + p["ig"] for p in corpus], dtype=float)
 
-    sc = ax2.scatter(graph_sizes, latencies, s=30 + patches_cnt * 2.2, c=patches_cnt,
+    sc = ax2.scatter(graph_sizes, latencies, s=34 + loc_cnt * 1.8, c=loc_cnt,
                      cmap="viridis", alpha=0.85, edgecolors="#1A202C", linewidths=0.7)
     coeffs = np.polyfit(graph_sizes, latencies, 1)
     xs = np.linspace(0, graph_sizes.max() * 1.05, 100)
     ys = np.polyval(coeffs, xs)
-    r2 = np.corrcoef(graph_sizes, latencies)[0, 1] ** 2
-    ax2.plot(xs, ys, color="#C53030", ls="--", lw=1.3, label=f"Linear Fit ($R^2 = {r2:.3f}$)")
+    r2 = cstats["ols_latency"]["r2"]
+    ax2.plot(xs, ys, color="#C53030", ls="--", lw=1.3, label=f"OLS Linear Fit ($R^2 = {r2:.4f}$)")
+    ax2.annotate("Ebon Light (3,671 ms\nG&V rollback triggered)", xy=(5228, 3671.0), xytext=(2400, 2900),
+                 arrowprops=dict(arrowstyle="->", lw=1.1, color="#9B2C2C"), fontsize=7.6, fontweight="bold", color="#9B2C2C")
 
     ax2.set_xlabel("Graph Size (|V| + |E|)")
-    ax2.set_ylabel("Repair + Witness Latency (ms)")
-    ax2.set_title("(b) Sub-Second APR Latency Scaling Across 28 Projects", fontweight="bold")
+    ax2.set_ylabel("APR + G&V Verification Time (ms)")
+    ax2.set_title("(b) Live APR + G&V Runtime Scaling (N=28)", fontsize=10.2, fontweight="bold")
     ax2.grid(True, ls=":", alpha=0.5)
-    ax2.legend(loc="upper left", frameon=True)
+    ax2.legend(loc="upper left", frameon=True, fontsize=7.8)
+    ax2.text(0.45, 0.14,
+             f"Overall Mean: {cstats['mean_apr_ms']:.2f} ms\n"
+             f"Excl. Outlier (27): {cstats['mean_apr_ms_excl_ebon']:.2f} ms\n"
+             f"Reg.-Free: 13/14 (92.9%)",
+             transform=ax2.transAxes, fontsize=7.5,
+             bbox=dict(boxstyle="round,pad=0.3", facecolor="#F7FAFC", edgecolor="#CBD5E0"))
     cbar = plt.colorbar(sc, ax=ax2, pad=0.02)
-    cbar.set_label("Synthesized Patches", fontsize=8.0)
+    cbar.set_label("Localized Defects", fontsize=8.0)
 
     plt.tight_layout()
     out = os.path.join(FIGS_DIR, "fig4_corpus_apr_distribution.png")

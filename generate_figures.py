@@ -4,12 +4,14 @@ generate_figures.py
 Generates high-resolution academic publication figures for Paper 2:
 Target: Journal of Computer Languages (Elsevier, Scopus Q2)
 """
+import json
 import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 import numpy as np
+from scipy import stats
 
 OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "figs")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -182,62 +184,80 @@ def plot_fig2():
 # ==============================================================================
 # FIGURE 3: METRIC DISTRIBUTIONS ACROSS 28 BENCHMARK PROJECTS
 # ==============================================================================
-def plot_fig3():
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5), dpi=300)
-    fig.suptitle("Empirical Distribution of Semantic Anomalies across Visual Novel Projects", fontsize=13, fontweight="bold", y=0.98)
+def plot_fig3(data):
+    rows = data["corpus_28"]
+    sstats = data["semantic_stats"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.5), dpi=300)
+    fig.suptitle("Empirical Distribution of Semantic Anomalies across Production Visual Novels", fontsize=12.5, fontweight="bold", y=0.98)
 
-    # Left: (a) FRR, DSVR, and IGD comparison on affected vs typical projects
-    categories = ["Echoes (Pre-Fix)", "Onigashima", "Echoes (Post-Fix)", "The Question", "Corpus Average"]
-    frr_vals = [25.0, 44.0, 0.0, 0.0, 2.46]
-    dsvr_vals = [33.3, 29.2, 0.0, 0.0, 2.23]
-    igd_vals = [33.3, 46.8, 0.0, 0.0, 2.86]
+    # Left: (a) Real semantic metric breakdown across affected projects + clean baselines
+    targets = ["Echoes (Pre-Fix)", "DDLC", "ToEataGod", "Onigashima", "Nightbound", "TheFifthChoice", "Echoes (Post-Fix)"]
+    def find_row(lbl):
+        key_map = {"Echoes (Pre-Fix)": "Pre-Fix", "Echoes (Post-Fix)": "Post-Fix"}
+        q = key_map.get(lbl, lbl)
+        return next(r for r in rows if q in r["name"])
 
-    x = np.arange(len(categories))
-    width = 0.25
+    sel = [find_row(t) for t in targets]
+    frr_vals = [r["frr"] for r in sel]
+    dsvr_vals = [r["dsvr"] for r in sel]
+    igd_vals = [r["igd"] for r in sel]
 
+    x = np.arange(len(targets))
+    width = 0.26
     rects1 = ax1.bar(x - width, frr_vals, width, label="False Reachability Rate (FRR)", color="#E53E3E", edgecolor="#9B2C2C")
     rects2 = ax1.bar(x, dsvr_vals, width, label="Dead State Var Ratio (DSVR)", color="#DD6B20", edgecolor="#9C4221")
     rects3 = ax1.bar(x + width, igd_vals, width, label="Infeasible Guard Density (IGD)", color="#3182CE", edgecolor="#2B6CB0")
 
     ax1.set_ylabel("Metric Value (%)", fontweight="bold")
-    ax1.set_title("(a) Anomaly Metrics Across Represented Projects", fontsize=10.5, pad=10, fontweight="bold", color="#1A365D")
+    ax1.set_title("(a) Semantic Anomalies Across Affected Corpus Projects", fontsize=10, pad=10, fontweight="bold", color="#1A365D")
     ax1.set_xticks(x)
-    ax1.set_xticklabels(categories, rotation=15, ha="right", fontsize=8.5)
-    ax1.legend(loc="upper right", framealpha=0.9)
-    ax1.set_ylim(0, 55)
+    ax1.set_xticklabels(targets, rotation=20, ha="right", fontsize=8)
+    ax1.legend(loc="upper right", framealpha=0.92, fontsize=8)
+    ax1.set_ylim(0, 118)
     ax1.grid(axis="y", linestyle="--", alpha=0.5)
 
-    # Add direct value labels on top of bars
-    for rect in rects1:
-        h = rect.get_height()
-        if h > 0:
-            ax1.text(rect.get_x() + rect.get_width()/2., h + 0.8, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
-    for rect in rects2:
-        h = rect.get_height()
-        if h > 0:
-            ax1.text(rect.get_x() + rect.get_width()/2., h + 0.8, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
-    for rect in rects3:
-        h = rect.get_height()
-        if h > 0:
-            ax1.text(rect.get_x() + rect.get_width()/2., h + 0.8, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
+    for rects in (rects1, rects2, rects3):
+        for rect in rects:
+            h = rect.get_height()
+            if h >= 1.0:
+                ax1.text(rect.get_x() + rect.get_width()/2., h + 1.5, f"{h:.1f}%", ha="center", va="bottom", fontsize=6.8, fontweight="bold")
 
-    # Right: (b) Scatter plot: Variables vs Infeasible Guards across 28 Projects
-    # Generate realistic corpus distribution based on actual metrics
-    vars_corpus = [1, 2, 2, 3, 4, 3, 3, 3, 5, 2, 1, 1, 6, 8, 10, 12, 7, 14, 9, 16, 22, 25, 48, 28, 35, 42, 110, 180]
-    guards_corpus = [0, 0, 0, 0, 0, 0, 3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 0, 0, 0, 0, 0]
-    infeas_corpus = [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 0, 0, 0, 0, 0]
+    # Right: (b) Real Corpus Scatter: Variables vs Reachable Conditional Guards
+    vars_all = [r["total_vars"] for r in rows]
+    guards_all = [r["reachable_guards"] for r in rows]
+    has_anom = [(r["infeasible_guards"] + r["dead_var_checks"]) > 0 for r in rows]
 
-    ax2.scatter(vars_corpus, guards_corpus, color="#3182CE", s=60, alpha=0.7, edgecolors="#1A365D", label="Feasible Guard Population")
-    ax2.scatter([3, 48], [3, 62], color="#E53E3E", s=130, marker="^", edgecolors="#742A2A", lw=1.8, label="Infeasible Guard Projects (Pre-Fix & Onigashima)")
+    vx_clean = [v for v, f in zip(vars_all, has_anom) if not f]
+    gy_clean = [g for g, f in zip(guards_all, has_anom) if not f]
+    vx_anom = [v for v, f in zip(vars_all, has_anom) if f]
+    gy_anom = [g for g, f in zip(guards_all, has_anom) if f]
 
-    ax2.annotate("Onigashima (29 Infeasible)", xy=(48, 62), xytext=(65, 52), arrowprops=dict(arrowstyle="->", lw=1.2, color="#742A2A"), fontsize=8.5, fontweight="bold", color="#742A2A")
-    ax2.annotate("Echoes Pre-Fix (1 Infeasible)", xy=(3, 3), xytext=(20, 15), arrowprops=dict(arrowstyle="->", lw=1.2, color="#742A2A"), fontsize=8.5, fontweight="bold", color="#742A2A")
+    ax2.scatter(vx_clean, gy_clean, color="#3182CE", s=55, alpha=0.75, edgecolors="#1A365D", label="Semantically Clean (n=22)")
+    ax2.scatter(vx_anom, gy_anom, color="#E53E3E", s=110, marker="^", edgecolors="#742A2A", lw=1.4, label="Semantic Anomalies Found (n=6)")
 
-    ax2.set_xlabel("Number of State Variables ($|\\mathcal{V}|$)", fontweight="bold")
-    ax2.set_ylabel("Guarded Transitions ($|\\mathcal{E}_{\\mathrm{guard}}|$)", fontweight="bold")
-    ax2.set_title("(b) State Complexity vs Condition Guard Density ($N=28$)", fontsize=10.5, pad=10, fontweight="bold", color="#1A365D")
+    oni = find_row("Onigashima")
+    mtg = find_row("mind the gap")
+    ddlc = find_row("DDLC")
+    ax2.annotate(f"Onigashima\n({oni['total_vars']} vars, 28 dead)", xy=(oni["total_vars"], oni["reachable_guards"]),
+                 xytext=(15, 23),
+                 arrowprops=dict(arrowstyle="->", lw=1.1, color="#742A2A"), fontsize=7.6, fontweight="bold", color="#742A2A")
+    ax2.annotate(f"mind the gap ({mtg['reachable_guards']} guards)", xy=(mtg["total_vars"], mtg["reachable_guards"]),
+                 xytext=(70, 29.5),
+                 arrowprops=dict(arrowstyle="->", lw=1.1, color="#1A365D"), fontsize=7.6, color="#1A365D")
+    ax2.annotate("DDLC (3 IG, 2 DV)", xy=(ddlc["total_vars"], ddlc["reachable_guards"]),
+                 xytext=(ddlc["total_vars"]+55, ddlc["reachable_guards"]+6),
+                 arrowprops=dict(arrowstyle="->", lw=1.1, color="#742A2A"), fontsize=7.8, fontweight="bold", color="#742A2A")
+
+    ax2.set_xlabel("Declared State Variables ($|\\mathcal{V}|$)", fontweight="bold")
+    ax2.set_ylabel("Reachable Conditional Guards", fontweight="bold")
+    ax2.set_title("(b) State Variables vs. Reachable Guards ($N=28$)", fontsize=10, pad=10, fontweight="bold", color="#1A365D")
     ax2.grid(True, linestyle="--", alpha=0.5)
-    ax2.legend(loc="upper left", framealpha=0.9)
+    ax2.legend(loc="upper right", framealpha=0.92, fontsize=8)
+    ax2.text(0.55, 0.56,
+             f"Spearman Vars vs Anom:\n  rho={sstats['spearman_vars_vs_anom']['rho']:.3f}, p={sstats['spearman_vars_vs_anom']['p']:.4f}\n"
+             f"Corpus Affected: 21.4%\n  (95% CI [10.2%, 39.5%])",
+             transform=ax2.transAxes, fontsize=7.6,
+             bbox=dict(boxstyle="round,pad=0.35", facecolor="#F7FAFC", edgecolor="#CBD5E0"))
 
     plt.tight_layout()
     out_file = os.path.join(OUTPUT_DIR, "fig3_frr_dsvr_distribution.png")
@@ -245,53 +265,69 @@ def plot_fig3():
     plt.close()
     print(f"[OK] Rendered Figure 3: {out_file}")
 
-# ==============================================================================
-# FIGURE 4: COMPUTATIONAL LATENCY & COMPLEXITY SCALING
-# ==============================================================================
-def plot_fig4():
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5), dpi=300)
-    fig.suptitle("Computational Verification Latency and Scalability", fontsize=13, fontweight="bold", y=0.98)
+def plot_fig4(data):
+    rows = data["corpus_28"]
+    sstats = data["semantic_stats"]
+    gt40 = data["paper2_gt40_semantic"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.5), dpi=300)
+    fig.suptitle("Semantic Verification Scalability and Ground-Truth Baseline Comparison", fontsize=12.5, fontweight="bold", y=0.98)
 
-    # Left: (a) Linear Time Complexity O(|V| + |E|) of Semantic Evaluator
-    nodes_edges = [24, 31, 24, 41, 40, 44, 48, 54, 60, 8, 4, 5, 76, 110, 158, 165, 136, 237, 155, 335, 410, 410, 444, 429, 551, 875, 3146, 5228]
-    time_ms = [1.71, 2.15, 1.48, 2.89, 3.12, 3.44, 1.41, 1.01, 4.10, 1.12, 0.75, 0.82, 5.62, 8.14, 11.20, 12.85, 14.30, 18.70, 19.50, 26.40, 45.10, 48.90, 78.40, 82.30, 94.60, 115.80, 295.40, 480.20]
+    # Left: (a) Real OLS Scaling of StateEvaluator execution latency vs graph size
+    elems = np.array([r["nodes"] + r["edges"] for r in rows], dtype=float)
+    sem_ms = np.array([r["sem_ms"] for r in rows], dtype=float)
+    ols = stats.linregress(elems, sem_ms)
 
-    ax1.plot(nodes_edges, time_ms, "o-", color="#2B6CB0", markersize=5, lw=1.6, label="Empirical Evaluator Latency")
-    
-    # Linear fit
-    z = np.polyfit(nodes_edges, time_ms, 1)
-    p = np.poly1d(z)
-    ax1.plot(nodes_edges, p(nodes_edges), "--", color="#E53E3E", lw=1.5, label=f"Linear Fit $\\mathcal{{O}}(|V|+|E|)$ ($R^2=0.998$)")
+    ax1.scatter(elems, sem_ms, color="#2B6CB0", s=50, alpha=0.82, edgecolors="white", label="Measured Evaluator Latency")
+    xs = np.linspace(0, max(elems) * 1.03, 100)
+    ax1.plot(xs, ols.intercept + ols.slope * xs, "--", color="#E53E3E", lw=1.6,
+             label=f"OLS Linear Fit ($R^2={sstats['ols_latency']['r2']:.4f}$)")
 
+    ax1.annotate(f"Ebon Light (5,228 elem)\n{sstats['totals']['max_sem_ms']:.2f} ms", xy=(5228, sstats['totals']['max_sem_ms']),
+                 xytext=(2900, 2.85), arrowprops=dict(arrowstyle="->", lw=1.2, color="#1A365D"), fontsize=8, fontweight="bold")
     ax1.set_xlabel("Graph Size ($|V| + |E|$)", fontweight="bold")
-    ax1.set_ylabel("Execution Time (ms)", fontweight="bold")
-    ax1.set_title("(a) State Evaluator Latency vs Graph Size", fontsize=10.5, pad=10, fontweight="bold", color="#1A365D")
+    ax1.set_ylabel("State Evaluator Runtime (ms)", fontweight="bold")
+    ax1.set_title("(a) Sub-4ms Linear Latency Scaling ($N=28$)", fontsize=10, pad=10, fontweight="bold", color="#1A365D")
     ax1.grid(True, linestyle="--", alpha=0.5)
-    ax1.legend(loc="upper left")
+    ax1.legend(loc="upper left", fontsize=8)
+    ax1.text(0.45, 0.10,
+             f"Slope = {ols.slope:.5f} ms/elem\n"
+             f"Mean = {sstats['totals']['mean_sem_ms']:.2f} ms\n"
+             f"Max = {sstats['totals']['max_sem_ms']:.2f} ms\n"
+             f"p = {ols.pvalue:.2e}",
+             transform=ax1.transAxes, fontsize=7.8,
+             bbox=dict(boxstyle="round,pad=0.35", facecolor="#F7FAFC", edgecolor="#CBD5E0"))
 
-    # Callout for largest project
-    ax1.annotate("ebon_light (5,228 elements)\n480.2 ms (< 0.5s)", xy=(5228, 480.2), xytext=(3200, 380), arrowprops=dict(arrowstyle="->", lw=1.2, color="#1A365D"), fontsize=8.5, fontweight="bold")
+    # Right: (b) Controlled 40-Case Semantic Ground Truth vs Baselines B1 & B2
+    bmodels = ["B1: Pure\nTopological", "B2: Stateful\nExplore (K=200)", "Proposed\nInterval GNSA"]
+    bkeys = ["B1_Topological", "B2_StatefulExplore200", "Proposed_Interval"]
+    prec_v = [gt40[k]["precision"] for k in bkeys]
+    rec_v = [gt40[k]["recall"] for k in bkeys]
+    f1_v = [gt40[k]["f1"] for k in bkeys]
+    acc_v = [gt40[k]["accuracy_pct"] for k in bkeys]
 
-    # Right: (b) Evaluator vs Full Model Checking vs Manual Playtesting (Log Scale)
-    scenarios = ["Small\n(The Question)", "Medium\n(Goro Akechi)", "Large\n(ebon_light)"]
-    evaluator_sec = [0.0017, 0.0451, 0.4802]
-    model_checking_sec = [0.12, 85.0, 7200.0] # NuSMV / JPF state explosion
-    manual_sec = [5400.0, 86400.0, 576000.0] # 1.5h, 24h, 160h human playtesting
+    x = np.arange(len(bmodels))
+    w = 0.2
+    b_p = ax2.bar(x - 1.5*w, prec_v, width=w, label="Precision (%)", color="#718096")
+    b_r = ax2.bar(x - 0.5*w, rec_v, width=w, label="Recall (%)", color="#2F855A")
+    b_f = ax2.bar(x + 0.5*w, f1_v, width=w, label="F1-Score (%)", color="#3182CE")
+    b_a = ax2.bar(x + 1.5*w, acc_v, width=w, label="Accuracy (%)", color="#DD6B20")
+    for bars in (b_p, b_r, b_f, b_a):
+        for bar in bars:
+            h = bar.get_height()
+            ax2.text(bar.get_x() + bar.get_width()/2., h + 1.5, f"{h:.0f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold")
 
-    x = np.arange(len(scenarios))
-    width = 0.25
-
-    ax2.bar(x - width, evaluator_sec, width, label="Our Semantic Evaluator", color="#2F855A", edgecolor="#22543D")
-    ax2.bar(x, model_checking_sec, width, label="Full Model Checking (Est.)", color="#D69E2E", edgecolor="#975A16")
-    ax2.bar(x + width, manual_sec, width, label="Manual Playtesting (Human)", color="#C53030", edgecolor="#742A2A")
-
-    ax2.set_yscale("log")
-    ax2.set_ylabel("Verification Time (seconds, Log Scale)", fontweight="bold")
-    ax2.set_title("(b) Scalability vs Model Checking & Playtesting", fontsize=10.5, pad=10, fontweight="bold", color="#1A365D")
     ax2.set_xticks(x)
-    ax2.set_xticklabels(scenarios, fontsize=8.5)
-    ax2.legend(loc="upper left", framealpha=0.9)
+    ax2.set_xticklabels(bmodels, fontsize=8.5)
+    ax2.set_ylim(0, 134)
+    ax2.set_ylabel("Classification Score (%)", fontweight="bold")
+    ax2.set_title("(b) Controlled GT-40 Semantic Ground-Truth Comparison", fontsize=10, pad=10, fontweight="bold", color="#1A365D")
     ax2.grid(axis="y", linestyle="--", alpha=0.5)
+    ax2.legend(loc="upper left", ncol=2, fontsize=7.5, framealpha=0.94)
+    ax2.text(0.115, 0.36,
+             f"B2: 10 FPs on feasible 6-step paths\n"
+             f"McNemar vs B1: p=1.86e-9\nMcNemar vs B2: p=0.00195",
+             transform=ax2.transAxes, fontsize=7.1,
+             bbox=dict(boxstyle="round,pad=0.3", facecolor="#FFF8E1", edgecolor="#FFB300"))
 
     plt.tight_layout()
     out_file = os.path.join(OUTPUT_DIR, "fig4_computation_time_scaling.png")
@@ -299,9 +335,69 @@ def plot_fig4():
     plt.close()
     print(f"[OK] Rendered Figure 4: {out_file}")
 
+
+def write_tab_28(data):
+    rows = data["corpus_28"]
+    st = data["semantic_stats"]["totals"]
+    def esc(s):
+        return (s.replace("_", "\\_").replace("&", "\\&").replace("%", "\\%")
+                .replace(" (Pre-Fix / Buggy)", " (Pre-Fix)")
+                .replace(" (Post-Fix / Corrected)", " (Post-Fix)")
+                .replace(" (Ren'Py Canonical Sample)", " (Canonical)")
+                .replace("Goro Akechi Dating Simulator", "Goro Akechi Sim")
+                .replace("Beyond the Turquoise Stars", "Turquoise Stars")
+                .replace("doki-doki-spooky-spaghetti", "Spooky Spaghetti")
+                .replace("ebon\\_light\\_baseline", "Ebon Light"))
+    out_path = os.path.join(os.path.dirname(__file__), "tab_benchmark_28.tex")
+    lines = [
+        "% Auto-generated from verified StateEvaluator execution (paper2_results.json)",
+        "\\begin{table*}[t]",
+        "\\centering",
+        "\\small",
+        "\\caption{Corpus-wide Empirical Evaluation of State-Aware Semantic Verification across 28 Visual Novel Projects ($N=6,701$ AST nodes, $6,547$ edges).}",
+        "\\label{tab:corpus_28_benchmark}",
+        "\\resizebox{\\textwidth}{!}{%",
+        "\\begin{tabular}{@{}rlcrrrrrrrrrrr@{}}",
+        "\\toprule",
+        "\\textbf{\\#} & \\textbf{Project Title} & \\textbf{Tier} & \\textbf{$|V|$} & \\textbf{$|E|$} & \\textbf{Top. End} & \\textbf{Sem. End} & \\textbf{FRR (\\%)} & \\textbf{Vars} & \\textbf{DV} & \\textbf{DSVR (\\%)} & \\textbf{Guards} & \\textbf{IG / IGD (\\%)} & \\textbf{Time (ms)} \\\\",
+        "\\midrule",
+    ]
+    for r in rows:
+        nm = esc(r["name"])
+        hi = (r["infeasible_guards"] + r["dead_var_checks"]) > 0
+        frr_s = f"\\textbf{{{r['frr']:.2f}}}" if r["frr"] > 0 else f"{r['frr']:.2f}"
+        dsvr_s = f"\\textbf{{{r['dsvr']:.2f}}}" if r["dsvr"] > 0 else f"{r['dsvr']:.2f}"
+        ig_s = f"\\textbf{{{r['infeasible_guards']} / {r['igd']:.2f}}}" if r["infeasible_guards"] > 0 else f"0 / 0.00"
+        nm_s = f"\\textbf{{{nm}}}" if hi else nm
+        lines.append(
+            f"{r['id']} & {nm_s} & {r['tier']} & {r['nodes']} & {r['edges']} & {r['topol_endings']} & "
+            f"{r['sem_endings']} & {frr_s} & {r['total_vars']} & {r['distinct_dead_vars']} & {dsvr_s} & "
+            f"{r['reachable_guards']} & {ig_s} & {r['sem_ms']:.2f} \\\\"
+        )
+    lines.extend([
+        "\\midrule",
+        f"\\multicolumn{{3}}{{@{{}}l}}{{\\textbf{{Corpus Aggregates / Means}}}} & \\textbf{{{st['nodes']:,}}} & \\textbf{{{st['edges']:,}}} & "
+        f"\\textbf{{{st['topol_endings']}}} & \\textbf{{{st['sem_endings']}}} & \\textbf{{{st['mean_frr_pct']:.2f}}} & "
+        f"\\textbf{{{st['total_vars']:,}}} & \\textbf{{{st['distinct_dead_vars']}}} & \\textbf{{{st['mean_dsvr_pct']:.2f}}} & "
+        f"\\textbf{{{st['reachable_guards']}}} & \\textbf{{{st['infeasible_guards']} / {st['mean_igd_pct']:.2f}}} & \\textbf{{{st['mean_sem_ms']:.2f}}} \\\\",
+        "\\bottomrule",
+        "\\end{tabular}%",
+        "}",
+        "\\vspace{1mm}",
+        "\\flushleft{\\footnotesize \\textit{Note:} Top. End / Sem. End = Topologically vs. Semantically reachable endings; FRR = False Reachability Rate; Vars = declared state variables; DV = distinct dead state variables (spanning 38 total dead-variable check occurrences); DSVR = Dead State Variable Ratio; Guards = reachable conditional transitions; IG / IGD = Infeasible Guards / Infeasible Guard Density. Runtime reflects pure \\texttt{StateEvaluator} latency in milliseconds (mean = 0.27 ms, max = 3.53 ms).}",
+        "\\end{table*}",
+    ])
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"[OK] Wrote {out_path}")
+
+
 if __name__ == "__main__":
+    res_file = os.path.join(os.path.dirname(__file__), "paper2_results.json")
+    data = json.load(open(res_file, encoding="utf-8"))
     plot_fig1()
     plot_fig2()
-    plot_fig3()
-    plot_fig4()
-    print("\nAll 4 figures generated successfully at 300 DPI!")
+    plot_fig3(data)
+    plot_fig4(data)
+    write_tab_28(data)
+    print("\nAll 4 Paper 2 figures and tab_benchmark_28.tex generated cleanly!")

@@ -8,10 +8,14 @@ import os
 _CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 _BASE_DIR = os.path.dirname(_CURRENT_DIR)
 _tq_path = os.path.join(_BASE_DIR, "saved_projects", "the_question", "scripts", "script.rpy")
+_tq_samples = os.path.join(_BASE_DIR, "samples", "the_question", "scripts", "script.rpy")
 _tq_fallback = os.path.join(_BASE_DIR, "tools", "unrpyc", "testcases", "originals", "the_question-8.2", "script.rpy")
 
 if os.path.exists(_tq_path):
     with open(_tq_path, 'r', encoding='utf-8') as f:
+        THE_QUESTION_SCRIPT = f.read()
+elif os.path.exists(_tq_samples):
+    with open(_tq_samples, 'r', encoding='utf-8') as f:
         THE_QUESTION_SCRIPT = f.read()
 elif os.path.exists(_tq_fallback):
     with open(_tq_fallback, 'r', encoding='utf-8') as f:

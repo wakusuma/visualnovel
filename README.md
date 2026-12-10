@@ -1,135 +1,82 @@
-# Interactive Narrative Verification & Direct Automated Program Repair (APR) Benchmark
+# Interactive Narrative Verification, Semantic Analysis & Direct APR Benchmark Suite
 
-This repository provides the open-science replication package, static analysis and repair engine, controlled testbeds, and 28-project empirical benchmark dataset supporting our research articles on interactive narrative software engineering:
+Open-science replication package, static AST/CFG parser, interval abstract interpretation engine, minimal BFS witness generator, direct Automated Program Repair (APR) synthesizer, and empirical datasets supporting three companion studies in interactive narrative software engineering:
 
-1. **Semantic Verification & False Reachability (Journal of Computer Languages, Elsevier):**  
+1. **Topological Reachability & ISO/IEC 25010 Quality Verification** (*Information and Software Technology*, Elsevier):  
+   *Automated Reachability Testing and Topological Verification of Branching Narratives in Visual Novel Scripts*
+2. **State-Aware Semantic Path Evaluation** (*Journal of Computer Languages*, Elsevier):  
    *Beyond Topological Reachability: State-Aware Path Evaluation and Infeasible Branch Detection in Interactive Narratives*
-2. **Direct Automated Program Repair & Witness Path Generation (Journal of Systems and Software, Elsevier):**  
+3. **Direct Automated Program Repair & Witness Path Generation** (*Journal of Systems and Software*, Elsevier):  
    *Direct Automated Program Repair and Witness Path Generation for Interactive Narrative Script Deficiencies*
 
-**Authors:** Wahyu Andhyka Kusuma, Lailatul Husniah, Muhammad Fauza Ramadhan  
+**Authors:** Wahyu Andhyka Kusuma (`wahyukusuma@umm.ac.id`), Lailatul Husniah, Muhammad Fauza Ramadhan  
 *Department of Informatics, Faculty of Engineering, Universitas Muhammadiyah Malang, Indonesia*
 
 ---
 
-## Live Interactive Web Platform
+## Interactive Web Platform
 
-The complete graph extractor, state-aware semantic evaluator, minimal BFS witness path generator, and direct Automated Program Repair (APR) engine with regression-free validation is deployed publicly at:
+The complete verification and APR engine is deployed online at:
 
 **[https://graph.prestasimahasiswa.my.id/](https://graph.prestasimahasiswa.my.id/)**
 
-Users can upload Ren'Py scripts (`.rpy`), compiled bytecodes (`.rpyc`), or archives (`.rpa`), inspect Control Flow Graphs and Guarded Narrative State Automata, view minimal QA witness breadcrumbs, copy confidence-scored unified-diff patches, and run one-click automated repair directly in the browser.
+Upload `.rpy`, `.rpyc`, or `.rpa` script archives to inspect Control-Flow Graphs, Guarded Narrative State Automata (GNSA), False Reachability anomalies, minimal BFS QA witness traces, unified-diff patches, and one-click regression-checked repair.
 
 ---
 
-## Core Engine Capabilities (`engine/`)
+## Copyright Notice & Dataset Redistribution Policy
 
-- **AST Script Parser (`engine/parser.py`):** Extracts labels, choice menus, jump/call transitions, Python state mutations, and conditional guards directly from raw Ren'Py scripts.
-- **Guarded Graph Builder (`engine/graph_builder.py`):** Constructs directed control flow graphs and Guarded Narrative State Automata (GNSA).
-- **Topological Reachability Analyzer (`engine/analyzer.py`):** Computes Node Reachability Rate (NRR), Ending Coverage Rate (ECR), Cyclomatic Complexity, and ISO/IEC 25010 Functional Suitability metrics.
-- **Interval Abstract Interpretation Evaluator (`engine/state_evaluator.py`):** Tracks numeric variable bounds $[\lambda_{\min}(v), \lambda_{\max}(v)]$ in polynomial time $\mathcal{O}(|\mathcal{E}| \cdot |\mathcal{V}|)$ to detect infeasible guards and compute False Reachability Rate (FRR), Dead State Variable Ratio (DSVR), and Infeasible Guard Density (IGD).
-- **Direct Narrative APR & Witness Generator (`engine/repair.py`):** Implements `NarrativeRepairEngine` with three deterministic repair operators (`REPLACE_TARGET`, `INSERT_TERMINATION`, `ADJUST_THRESHOLD`), minimal BFS witness breadcrumb generation (`generate_witness_path`), and in-memory script patching (`apply_repairs`) validated via a regression-free generate-and-validate loop.
+All **28 production visual novel metrics** (`replication_data/corpus_28_verified.json` & `.csv`), statistical tests, baseline outputs, and figures in this repository are **100% live-reconciled** with [graph.prestasimahasiswa.my.id](https://graph.prestasimahasiswa.my.id/). Third-party commercial or community `.rpy` source scripts from itch.io titles are excluded from raw source redistribution to respect upstream software copyrights; instead, raw runnable source scripts are bundled for the three open-source / controlled baselines (`samples/the_question`, `samples/echoes_pre_fix`, `samples/echoes_post_fix`) alongside full non-copyrighted JSON/CSV structural records for all 28 corpus games and all external baseline logs (Puchalski and Woźna-Szcześniak, *Symmetry* 2026).
 
 ---
 
-## Empirical Benchmark Artifacts
+## Key Verified Empirical Outcomes
 
-All experiments cover controlled multi-variable testbeds (`samples/the_question`, `samples/echoes_pre_fix`, `samples/echoes_post_fix`) alongside a corpus of **28 production visual novel projects** (488 script files, 11.2 MB code, 6,701 AST nodes, 6,547 transitions, 686 endings).
-
-### Study 1: Semantic Verification Artifacts
-- `run_semantic_benchmark.py`: Executes live AST + interval state evaluation on disk testbeds and exports corpus metrics.
-- `benchmark_corpus_28.csv` / `benchmark_corpus_28.json` / `tab_benchmark_28.tex`: Complete 28-project semantic metrics (FRR up to 44.0%, 30 infeasible guards, 15 dead state variables, mean latency 47.9 ms).
-- `generate_figures.py` -> `figs/`: Reproduces all four 300-DPI figures for the semantic verification study.
-
-### Study 2: Automated Program Repair (APR) & Witness Path Artifacts
-- `run_apr_benchmark.py`: Executes three live experimental phases:
-  1. **Live End-to-End Disk APR:** Patches `samples/echoes_pre_fix` in ~0.5 ms, raising Functional Correctness from 45.0% to 100.0% with 0 regressions and 70.8% to 83.3% witness path compression.
-  2. **Controlled 90-Fault Mutation Benchmark:** Injects 30 broken-jump typos ($d = 1, 2, 3, \ge 4$), 30 dead-end softlocks, and 30 infeasible numeric guards, verifying 98.9% synthesis rate (89/90), 100.0% precision on synthesized patches, and 0 regressions.
-  3. **Corpus-Wide Applicability Profile:** Summarizes 286 actionable repair patches (126 `REPLACE_TARGET`, 130 `INSERT_TERMINATION`, 30 `ADJUST_THRESHOLD`) across 22/28 (78.6%) production games at 3.47 ms mean latency.
-- `apr_benchmark_results.json` / `apr_corpus_28.csv` / `tab_apr_corpus_28.tex`: Full APR evaluation datasets and LaTeX tables.
-- `generate_apr_figures.py` -> `figs_apr/`: Reproduces all four 300-DPI figures for the APR study.
+| Study | Ground Truth / Corpus | Baselines Compared | Key Verified Results |
+| :--- | :--- | :--- | :--- |
+| **Paper 1 (Topological)** | GT-40 + 28 production games ($V=6,701$, $E=6,547$) | `B1` Syntactic Lint, `B2` Explore ($K=100$), Puchalski (2026) | **100.0% F1** on GT-40 (McNemar $p=1.91\times 10^{-6}$ vs B1, $0.00195$ vs B2); **256 defects** (+103.2% over lint, Wilcoxon $p=0.00038$); **Kruskal-Wallis $p=0.0026$** across size tiers; **20.04 ms** mean runtime |
+| **Paper 2 (Semantic)** | GT-40 Semantic + 28 production games (1,667 state vars, 79 guards) | `B1` Pure Topological, `B2` Stateful Explore ($K=200$) | **100.0% F1** on GT-40 Semantic (McNemar $p=1.86\times 10^{-9}$ vs B1, $0.00195$ vs B2 with 0 vs 10 FPs); **43 live semantic anomalies** across **21.4%** of games; **25.0% FRR** on Echoes Pre-Fix; **0.27 ms** mean latency |
+| **Paper 3 (Direct APR)** | Live disk testbed + 90 seeded faults + 10-case phantom probe + 28 games | `APR-1` Structural-Cut, `APR-2` Greedy ($\theta=0.0$), Puchalski (2026) | **98.9% exact-match** on 90 faults (vs 33.3% APR-1, McNemar $p=3.47\times 10^{-18}$); **0/10 phantom misroutes** (vs 10/10 greedy); **261 localized defects**, **105 applied single-pass patches** (**92.9%** regression-free + G&V rollback protection) |
 
 ---
 
 ## Quick Reproduction
 
-### 1. Install Dependencies
-
-Requires Python 3.10+:
+Install dependencies (Python 3.10+):
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Replicate Semantic Verification Study
+### 1. Run Unit Tests (`engine/`)
+
+```bash
+python3 -m pytest tests/ -q
+```
+
+### 2. Reproduce Paper 1 (Topological Reachability & Statistics)
+
+```bash
+python3 run_paper1_benchmark.py
+python3 generate_paper1_figures.py
+```
+
+Outputs `paper1_results.json`, `tab_p1_corpus_28.tex`, and 300-DPI figures in `figs_p1/`.
+
+### 3. Reproduce Paper 2 (Semantic Verification, FRR/DSVR/IGD)
 
 ```bash
 python3 run_semantic_benchmark.py
 python3 generate_figures.py
 ```
 
-### 3. Replicate Direct APR & Witness Path Study
+Outputs `paper2_results.json`, `tab_benchmark_28.tex`, and 300-DPI figures in `figs/`.
+
+### 4. Reproduce Paper 3 (Automated Program Repair & Witness Paths)
 
 ```bash
 python3 run_apr_benchmark.py
 python3 generate_apr_figures.py
 ```
 
----
-
-## Repository Structure
-
-```text
-.
-├── README.md
-├── requirements.txt
-├── engine/
-│   ├── __init__.py
-│   ├── parser.py                   # Ren'Py AST script parser
-│   ├── graph_builder.py            # GNSA graph generator
-│   ├── analyzer.py                 # Topological reachability & ISO 25010 metrics
-│   ├── state_evaluator.py          # Interval abstract interpretation evaluator
-│   ├── repair.py                   # Direct APR engine & BFS witness path generator
-│   ├── samples.py                  # Built-in sample loader
-│   ├── storage.py                  # Project artifact storage
-│   ├── extractor.py                # RPA/RPYC archive extractor
-│   └── batch_runner.py             # Multi-project batch runner
-├── samples/
-│   ├── the_question/               # Ren'Py canonical baseline
-│   ├── echoes_pre_fix/             # Controlled buggy testbed (broken jump, dead-end, infeasible guard, orphan)
-│   └── echoes_post_fix/            # Remediated clean baseline
-├── run_semantic_benchmark.py       # Semantic verification benchmark runner
-├── generate_figures.py             # Semantic verification figure generator
-├── benchmark_corpus_28.csv         # 28-project semantic metrics (CSV)
-├── benchmark_corpus_28.json        # 28-project semantic metrics (JSON)
-├── tab_benchmark_28.tex            # Semantic corpus LaTeX table
-├── figs/                           # 300-DPI figures for semantic verification study
-├── run_apr_benchmark.py            # Live 3-phase APR & witness benchmark runner
-├── generate_apr_figures.py         # APR 300-DPI figure generator
-├── apr_benchmark_results.json      # Live APR & 90-fault mutation results (JSON)
-├── apr_corpus_28.csv               # 28-project APR applicability profile (CSV)
-├── tab_apr_corpus_28.tex           # APR corpus LaTeX table
-└── figs_apr/                       # 300-DPI figures for APR study
-```
-
----
-
-## Citation
-
-```bibtex
-@article{kusuma2026beyond,
-  title     = {Beyond Topological Reachability: State-Aware Path Evaluation and Infeasible Branch Detection in Interactive Narratives},
-  author    = {Kusuma, Wahyu Andhyka and Husniah, Lailatul and Ramadhan, Muhammad Fauza},
-  journal   = {Journal of Computer Languages},
-  year      = {2026},
-  publisher = {Elsevier}
-}
-
-@article{kusuma2026apr,
-  title     = {Direct Automated Program Repair and Witness Path Generation for Interactive Narrative Script Deficiencies},
-  author    = {Kusuma, Wahyu Andhyka and Husniah, Lailatul and Ramadhan, Muhammad Fauza},
-  journal   = {Journal of Systems and Software},
-  year      = {2026},
-  publisher = {Elsevier}
-}
-```
+Outputs `apr_benchmark_results.json`, `apr_corpus_28.csv`, `tab_apr_corpus_28.tex`, and 300-DPI figures in `figs_apr/`.
