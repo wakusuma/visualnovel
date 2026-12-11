@@ -2,7 +2,7 @@
 
 Open-science replication package, static AST/CFG parser, interval abstract interpretation engine, minimal BFS witness generator, direct Automated Program Repair (APR) synthesizer, and empirical datasets supporting three companion studies in interactive narrative software engineering:
 
-1. **Topological Reachability & ISO/IEC 25010 Quality Verification** (*Information and Software Technology*, Elsevier):  
+1. **Topological Reachability & ISO/IEC 25010 Quality Verification** (*International Journal of Serious Games*, Serious Games Society):  
    *Automated Reachability Testing and Topological Verification of Branching Narratives in Visual Novel Scripts*
 2. **State-Aware Semantic Path Evaluation** (*Journal of Computer Languages*, Elsevier):  
    *Beyond Topological Reachability: State-Aware Path Evaluation and Infeasible Branch Detection in Interactive Narratives*
